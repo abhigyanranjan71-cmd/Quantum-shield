@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id          String   @id @default(uuid())
+  name        String
+  industry    String   @default("Technology")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       User[]
+  assets      Asset[]
+  settings    Settings?
+  scanHistory ScanHistory[]
+}
+
+model User {
+  id             String        @id @default(uuid())
+  email          String        @unique
+  name           String
+  passwordHash   String
+  role           String        @default("ADMIN")
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Asset {
+  id              String        @id @default(uuid())
+  name            String
+  type            String        // database, document, backup, application, api, certificate, cloud_storage, other
+  size            String
+  algorithm       String        // RSA-2048, RSA-3072, ECC, AES-128, AES-256, SHA-256, Unknown
+  keySize         Int
+  sensitivity     String        // low, medium, high, critical
+  lifetime        String        // <1 year, 1-5 years, 5-10 years, 10-20 years, 20+ years, indefinite
+  exposure        String        // offline, internal, cloud, internet, public
+
+  cryptoRisk      Float
+  sensitivityRisk Float
+  lifetimeRisk    Float
+  exposureRisk    Float
+  overallScore    Float
+  riskLevel       String        // low, medium, high, critical
+
+  recommendation  String
+  explanation     String
+  
+  // Machine Learning assessment fields
+  mlRiskLevel     String?
+  mlConfidence    Float?
+  anomalyScore    Float?
+  mlFeatures      String?       // JSON string of feature weights
+
+  // Gemini AI Insights
+  aiSummary       String?
+  aiWhyRisky      String?
+  aiKeyFindings   String?       // JSON array string
+
+  organizationId  String
+  organization    Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  scanHistories   ScanHistory[]
+}
+
+model ScanHistory {
+  id              String        @id @default(uuid())
+  assetId         String?
+  assetName       String
+  algorithm       String
+  riskLevel       String
+  score           Float
+  status          String        // completed, in_progress, failed
+  organizationId  String
+  organization    Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  asset           Asset?        @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  createdAt       DateTime      @default(now())
+}
+
+model PQCRecommendation {
+  id                   String   @id @default(uuid())
+  currentAlgorithm     String
+  riskLevel            String
+  priority             String   // Immediate, High, Moderate, Low
+  recommendedDirection String
+  category             String
+  details              String
+  createdAt            DateTime @default(now())
+}
+
+model MigrationCategory {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  status      String   // critical, high, medium, low
+  progress    Int
+  description String
+  createdAt   DateTime @default(now())
+}
+
+model Settings {
+  id                String       @id @default(uuid())
+  organizationId    String       @unique
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  
+  autoScan          Boolean      @default(true)
+  scanFrequency     String       @default("Weekly")
+  emailNotifs       Boolean      @default(true)
+  
+  cryptoWeight      Int          @default(40)
+  sensitivityWeight Int          @default(25)
+  lifetimeWeight    Int          @default(20)
+  exposureWeight    Int          @default(15)
+
+  criticalAlerts    Boolean      @default(true)
+  highRiskAlerts    Boolean      @default(true)
+  scanAlerts        Boolean      @default(false)
+  summaryAlerts     Boolean      @default(true)
+
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}

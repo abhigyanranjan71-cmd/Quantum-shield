@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3a3f50 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #3a3f50;
+    border-radius: 3px;
+  }
+
+  body {
+    @apply bg-surface text-gray-100;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply bg-surface-200 border border-surface-400 text-gray-100 rounded-lg px-3 py-2 text-sm
+      focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+      placeholder:text-gray-500;
+  }
+
+  select option {
+    @apply bg-surface-200 text-gray-100;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-100 border border-surface-200 rounded-xl p-6;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 text-white font-medium px-4 py-2.5 rounded-lg
+      transition-colors duration-150 flex items-center justify-center gap-2
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-200 hover:bg-surface-300 text-gray-200 font-medium px-4 py-2.5 rounded-lg
+      border border-surface-400 transition-colors duration-150 flex items-center justify-center gap-2
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-surface-200 text-gray-400 hover:text-gray-200 font-medium px-3 py-2 rounded-lg
+      transition-colors duration-150 flex items-center justify-center gap-2;
+  }
+}
+
+/* Scan progress animation */
+@keyframes scan-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-scan-pulse {
+  animation: scan-pulse 1.5s ease-in-out infinite;
+}
