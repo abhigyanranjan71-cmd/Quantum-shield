@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Platform Settings & Dataset Manager — QuantumShield{% endblock %}
+{% block breadcrumb %}Settings{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <h1 class="page-title">Platform Configuration & Dataset Manager</h1>
+  <p class="page-subtitle">Switch between enterprise organizational datasets, upload custom Cryptographic Bill of Materials (CBOM) CSVs, and configure risk calculation parameters.</p>
+</div>
+
+{% if saved %}
+<div style="padding: 14px 18px; background: var(--low-bg); border: 1px solid var(--low-border); border-radius: var(--radius-sm); color: var(--low-text); font-weight: 500; font-size: 13.5px; margin-bottom: 24px;">
+  ✓ {{ message or "Settings and dataset configuration updated successfully." }}
+</div>
+{% endif %}
+
+<!-- 1. DATASET SWITCHER CARD -->
+<div class="card" style="border: 1px solid var(--border-silver); margin-bottom: 24px;">
+  <div class="card-header-clean" style="margin-bottom: 16px;">
+    <div>
+      <h3 class="card-title">🏢 Enterprise Dataset Switcher</h3>
+      <p class="card-subtitle">Switch the entire platform's cryptographic inventory and risk telemetry across company industry templates</p>
+    </div>
+    <span class="badge badge-blue">Active: {{ active_organization or settings.organizationName }}</span>
+  </div>
+
+  <div class="grid-3" style="margin-bottom: 20px;">
+    <!-- NovaBank Card -->
+    <div style="background: var(--bg-card-subtle); border: 1px solid {% if active_dataset == 'novabank' %}var(--silver-bright){% else %}var(--border-card){% endif %}; border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+          <h4 style="font-size: 14.5px; font-weight: 700; color: #FFFFFF; margin: 0;">NovaBank Global</h4>
+          <span class="badge {% if active_dataset == 'novabank' %}badge-blue{% else %}badge-neutral{% endif %}">Banking / PCI</span>
+        </div>
+        <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
+          12 Core banking assets: Customer financial ledgers, payment APIs, ATM settlement networks, and cloud HR vaults.
+        </p>
+      </div>
+      <form action="/settings/switch-dataset" method="POST">
+        <input type="hidden" name="preset_id" value="novabank">
+        {% if active_dataset == 'novabank' %}
+          <button type="button" class="btn btn-primary btn-sm" style="width: 100%;" disabled>✓ Currently Active</button>
+        {% else %}
+          <button type="submit" class="btn btn-secondary btn-sm" style="width: 100%;">Switch to NovaBank</button>
+        {% endif %}
+      </form>
+    </div>
+
+    <!-- HealthSync Card -->
+    <div style="background: var(--bg-card-subtle); border: 1px solid {% if active_dataset == 'healthsync' %}var(--silver-bright){% else %}var(--border-card){% endif %}; border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+          <h4 style="font-size: 14.5px; font-weight: 700; color: #FFFFFF; margin: 0;">HealthSync Global</h4>
+          <span class="badge {% if active_dataset == 'healthsync' %}badge-blue{% else %}badge-neutral{% endif %}">Healthcare / HIPAA</span>
+        </div>
+        <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
+          12 Hospital assets: Electronic Health Records (EHR), ICU vital telemetry, PACS imaging, and prescription signing.
+        </p>
+      </div>
+      <form action="/settings/switch-dataset" method="POST">
+        <input type="hidden" name="preset_id" value="healthsync">
+        {% if active_dataset == 'healthsync' %}
+          <button type="button" class="btn btn-primary btn-sm" style="width: 100%;" disabled>✓ Currently Active</button>
+        {% else %}
+          <button type="submit" class="btn btn-secondary btn-sm" style="width: 100%;">Switch to HealthSync</button>
+        {% endif %}
+      </form>
+    </div>
+
+    <!-- AeroDefense Card -->
+    <div style="background: var(--bg-card-subtle); border: 1px solid {% if active_dataset == 'aerodefense' %}var(--silver-bright){% else %}var(--border-card){% endif %}; border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+          <h4 style="font-size: 14.5px; font-weight: 700; color: #FFFFFF; margin: 0;">AeroDefense Systems</h4>
+          <span class="badge {% if active_dataset == 'aerodefense' %}badge-blue{% else %}badge-neutral{% endif %}">Defense / ITAR</span>
+        </div>
+        <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
+          12 Defense assets: LEO satellite telemetry uplinks, tactical UAV video streams, nuclear propulsion blueprints, NATO bridges.
+        </p>
+      </div>
+      <form action="/settings/switch-dataset" method="POST">
+        <input type="hidden" name="preset_id" value="aerodefense">
+        {% if active_dataset == 'aerodefense' %}
+          <button type="button" class="btn btn-primary btn-sm" style="width: 100%;" disabled>✓ Currently Active</button>
+        {% else %}
+          <button type="submit" class="btn btn-secondary btn-sm" style="width: 100%;">Switch to AeroDefense</button>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom CSV Upload Section -->
+  <div style="border-top: 1px solid var(--border-subtle); padding-top: 18px;">
+    <h4 style="font-size: 14px; font-weight: 600; color: #FFFFFF; margin-bottom: 6px;">📁 Upload Custom Enterprise CBOM (CSV)</h4>
+    <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 14px;">
+      Upload your organization's custom CSV file. QuantumShield will instantly compute quantum risk scores, Shor/Grover factor bounds, and PQC migration paths.
+    </p>
+
+    <form action="/settings/upload-dataset" method="POST" enctype="multipart/form-data" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+      <input type="file" name="file" accept=".csv" required class="form-control" style="max-width: 260px; height: 38px; padding: 6px 10px;">
+      <input type="text" name="company_name" placeholder="Company Name (e.g. Acme Corp)" class="form-control" style="max-width: 220px; height: 38px;">
+      <input type="text" name="industry" placeholder="Industry (e.g. Fintech)" class="form-control" style="max-width: 180px; height: 38px;">
+      <button type="submit" class="btn btn-primary" style="height: 38px;">⬆ Upload & Analyze Dataset</button>
+    </form>
+  </div>
+</div>
+
+<form action="/settings" method="POST">
+  <div class="grid-2">
+    <!-- Organization Details -->
+    <div class="card">
+      <div class="card-header-clean">
+        <h3 class="card-title">Organization & General</h3>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Organization Name</label>
+        <input type="text" name="organizationName" class="form-control" value="{{ settings.organizationName }}">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Industry Vertical</label>
+        <input type="text" name="industry" class="form-control" value="{{ settings.industry }}">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Security Alerts Email</label>
+        <input type="email" name="alertEmail" class="form-control" value="{{ settings.alertEmail }}">
+      </div>
+    </div>
+
+    <!-- Scanner & System Settings -->
+    <div class="card">
+      <div class="card-header-clean">
+        <h3 class="card-title">Scanner Schedule & Automation</h3>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Automated Discovery Scan Cadence</label>
+        <select name="scanFrequency" class="form-control">
+          <option value="daily" {% if settings.scanFrequency == 'daily' %}selected{% endif %}>Daily Continuous Discovery</option>
+          <option value="weekly" {% if settings.scanFrequency == 'weekly' %}selected{% endif %}>Weekly Deep Scan</option>
+          <option value="monthly" {% if settings.scanFrequency == 'monthly' %}selected{% endif %}>Monthly Audit Baseline</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">API Key for CI/CD Pipeline Scanning</label>
+        <input type="text" name="apiKey" class="form-control" value="{{ settings.apiKey }}" readonly>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Default Confidentiality Threshold</label>
+        <select name="confidentialityThreshold" class="form-control">
+          <option value="5" {% if settings.confidentialityThreshold == 5 %}selected{% endif %}>5 Years (Standard Commercial)</option>
+          <option value="10" {% if settings.confidentialityThreshold == 10 %}selected{% endif %}>10 Years (Financial / Regulatory)</option>
+          <option value="20" {% if settings.confidentialityThreshold == 20 %}selected{% endif %}>20+ Years (National Security / Medical)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Button -->
+  <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+    <button type="submit" class="btn btn-primary btn-lg">Save Configuration</button>
+  </div>
+</form>
+{% endblock %}

@@ -11,6 +11,6 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    open: true, // Automatically opens the browser on npm run dev
+    open: false,
   },
 });

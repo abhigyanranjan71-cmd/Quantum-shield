@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}{{ asset.name }} — Risk Intelligence Detail — QuantumShield{% endblock %}
+{% block breadcrumb %}Asset Inventory / {{ asset.name }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+  <a href="/assets" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--silver-bright); font-weight: 500;">
+    ← Return to Asset Inventory
+  </a>
+</div>
+
+<div class="page-heading" style="display: flex; justify-content: space-between; align-items: flex-start;">
+  <div>
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+      <h1 class="page-title" style="margin-bottom: 0;">{{ asset.name }}</h1>
+      {% if asset.riskLevel == 'critical' %}<span class="badge badge-critical">CRITICAL RISK</span>
+      {% elif asset.riskLevel == 'high' %}<span class="badge badge-high">HIGH RISK</span>
+      {% elif asset.riskLevel == 'medium' %}<span class="badge badge-medium">MEDIUM RISK</span>
+      {% else %}<span class="badge badge-low">LOW RISK</span>{% endif %}
+    </div>
+    <p class="page-subtitle">{{ asset.type }} • Size: {{ asset.size or '1.2 GB' }} • Exposure: {{ asset.exposure }} • Last Scanned: {{ asset.lastScan or 'Synced' }}</p>
+  </div>
+  <div style="display: flex; gap: 10px;">
+    <a href="/scanner" class="btn btn-secondary">Rescan Asset</a>
+    <a href="/roadmap" class="btn btn-primary">Add to Migration Sprint</a>
+  </div>
+</div>
+
+<!-- Top Two-Column Grid -->
+<div class="grid-2-1">
+  <!-- AI Threat Intelligence Panel -->
+  <div class="ai-panel">
+    <div class="ai-panel-header">
+      <span class="ai-badge">AI Cryptographic Threat Assessment</span>
+      <span style="font-size: 13px; color: var(--text-muted);">Quantum Threat Scenario Analysis</span>
+    </div>
+
+    <div style="font-size: 16px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px;">
+      Why is this asset at risk of data leakage?
+    </div>
+    <p class="ai-explanation">
+      {{ asset.aiWhyRisky }}
+    </p>
+
+    <div style="font-size: 13.5px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px;">
+      Key Findings & Threat Factors:
+    </div>
+    <ul class="key-findings-list" style="margin-bottom: 20px;">
+      {% for finding in asset.aiKeyFindings %}
+      <li>{{ finding }}</li>
+      {% endfor %}
+    </ul>
+
+    <div style="padding: 16px; background-color: var(--bg-card-subtle); border: 1px solid var(--border-silver); border-radius: var(--radius-md);">
+      <div style="font-size: 12px; font-weight: 700; color: var(--silver-bright); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">
+        Recommended Primary Action
+      </div>
+      <div style="font-size: 13.5px; color: var(--text-primary); line-height: 1.5;">
+        {{ asset.recommendation }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk Score Summary Card -->
+  <div class="card">
+    <div class="card-header-clean" style="margin-bottom: 12px;">
+      <h3 class="card-title">Quantum Risk Score</h3>
+      <span class="badge {% if asset.riskLevel == 'critical' %}badge-critical{% elif asset.riskLevel == 'high' %}badge-high{% else %}badge-medium{% endif %}">
+        {{ asset.riskLevel | upper }}
+      </span>
+    </div>
+
+    <div style="text-align: center; padding: 12px 0 20px;">
+      <div style="font-size: 56px; font-weight: 800; color: {% if asset.riskLevel == 'critical' %}var(--critical){% elif asset.riskLevel == 'high' %}var(--high){% else %}var(--medium){% endif %}; line-height: 1; font-family: var(--font-mono);">
+        {{ asset.overallScore }}
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">out of 100 max vulnerability points</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+          <span style="color: var(--text-secondary);">Crypto Algorithm Risk</span>
+          <strong style="color: #FFFFFF;">{{ asset.cryptoRisk }} / 40</strong>
+        </div>
+        <div class="progress-bar-container"><div class="progress-bar-fill {% if asset.cryptoRisk >= 25 %}bg-critical{% else %}bg-medium{% endif %}" style="width: {{ (asset.cryptoRisk / 40) * 100 }}%;"></div></div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+          <span style="color: var(--text-secondary);">Sensitivity Impact</span>
+          <strong style="color: #FFFFFF;">{{ asset.sensitivityRisk }} / 25</strong>
+        </div>
+        <div class="progress-bar-container"><div class="progress-bar-fill {% if asset.sensitivityRisk >= 18 %}bg-critical{% else %}bg-medium{% endif %}" style="width: {{ (asset.sensitivityRisk / 25) * 100 }}%;"></div></div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+          <span style="color: var(--text-secondary);">Confidentiality Lifetime</span>
+          <strong style="color: #FFFFFF;">{{ asset.lifetimeRisk }} / 20</strong>
+        </div>
+        <div class="progress-bar-container"><div class="progress-bar-fill {% if asset.lifetimeRisk >= 15 %}bg-critical{% else %}bg-medium{% endif %}" style="width: {{ (asset.lifetimeRisk / 20) * 100 }}%;"></div></div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+          <span style="color: var(--text-secondary);">Exposure Surface</span>
+          <strong style="color: #FFFFFF;">{{ asset.exposureRisk }} / 15</strong>
+        </div>
+        <div class="progress-bar-container"><div class="progress-bar-fill {% if asset.exposureRisk >= 10 %}bg-critical{% else %}bg-medium{% endif %}" style="width: {{ (asset.exposureRisk / 15) * 100 }}%;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detailed Technical Metadata & Cryptographic Parameters -->
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header-clean">
+      <h3 class="card-title">Cryptographic Parameters</h3>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+        <span style="color: var(--text-secondary);">Active Algorithm</span>
+        <code class="code-badge">{{ asset.algorithm }}</code>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+        <span style="color: var(--text-secondary);">Key Length / Modulus</span>
+        <span style="font-weight: 600; color: #FFFFFF;">{{ asset.keySize or 2048 }} bits</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+        <span style="color: var(--text-secondary);">Quantum Threat Vector</span>
+        <span style="color: var(--critical); font-weight: 500;">Shor's Algorithm (Polynomial Time)</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px;">
+        <span style="color: var(--text-secondary);">NIST PQC Replacement Target</span>
+        <span style="font-weight: 600; color: var(--silver-bright);">FIPS 203 (ML-KEM-768/1024)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header-clean">
+      <h3 class="card-title">Data Lifecycle & Ingress Boundaries</h3>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+        <span style="color: var(--text-secondary);">Classification Level</span>
+        <span style="font-weight: 600; color: #FFFFFF;">{{ asset.sensitivity }}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+        <span style="color: var(--text-secondary);">Confidentiality Requirement</span>
+        <span style="font-weight: 600; color: #FFFFFF;">{{ asset.lifetime }}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+        <span style="color: var(--text-secondary);">Network Accessibility</span>
+        <span style="font-weight: 600; color: #FFFFFF;">{{ asset.exposure }}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px;">
+        <span style="color: var(--text-secondary);">HNDL Harvesting Vulnerability</span>
+        <span style="color: var(--critical); font-weight: 600;">ACTIVE EXPOSURE</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

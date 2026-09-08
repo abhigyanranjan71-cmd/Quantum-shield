@@ -1,0 +1,31 @@
+{
+  "training_date": "2026-08-30T05:07:31.214646",
+  "n_samples": 300,
+  "model_types": {
+    "risk_predictor": "GradientBoostingClassifier",
+    "sensitivity_classifier": "RandomForestClassifier"
+  },
+  "feature_names": [
+    "algorithm_family",
+    "sensitivity",
+    "exposure",
+    "crypto_use_case",
+    "is_quantum_vulnerable",
+    "is_internet_facing",
+    "has_pqc_algorithm",
+    "key_size_normalized",
+    "confidentiality_years_normalized",
+    "dependency_count_normalized"
+  ],
+  "is_synthetic_data": true,
+  "metrics": {
+    "risk_predictor": {
+      "accuracy": 0.6666666666666666,
+      "f1_macro": 0.5151515151515151
+    },
+    "sensitivity_classifier": {
+      "accuracy": 1.0,
+      "f1_macro": 1.0
+    }
+  }
+}

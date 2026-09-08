@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}Cryptographic Asset Scanner — QuantumShield{% endblock %}
+{% block breadcrumb %}Asset Scanner{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <h1 class="page-title">Cryptographic Asset Scanner</h1>
+  <p class="page-subtitle">Analyze live network endpoints, cipher suites, and x509 certificates in real-time or simulate CBOM parameters against the AI/ML quantum risk engine.</p>
+</div>
+
+<!-- Tab Navigation -->
+<div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">
+  <button type="button" class="btn btn-primary btn-sm" id="tab-live-btn" onclick="switchScanTab('live')" style="border-radius: var(--radius-sm); font-weight: 600;">
+    🌐 Live TLS & Endpoint Probe
+  </button>
+  <button type="button" class="btn btn-secondary btn-sm" id="tab-manual-btn" onclick="switchScanTab('manual')" style="border-radius: var(--radius-sm); font-weight: 500;">
+    ⚙️ Manual Parameter Modeling
+  </button>
+</div>
+
+<div class="grid-2-1">
+  <!-- Scan Form Container -->
+  <div class="card">
+    
+    <!-- 1. LIVE TLS SCANNER FORM -->
+    <div id="live-scan-panel">
+      <div class="card-header-clean">
+        <div>
+          <h3 class="card-title">Live TLS Handshake & Certificate Scanner</h3>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0 0;">Connects to a live host in real-time, extracts the x509 public key and negotiated cipher suite, and runs quantum threat analysis.</p>
+        </div>
+        <span class="badge badge-blue">Real-Time Probe</span>
+      </div>
+
+      <form hx-post="/partials/scanner/live-run"
+            hx-target="#scan-results-target"
+            hx-indicator="#scan-loading-indicator">
+        
+        <div class="form-group">
+          <label class="form-label" for="live_host">Target Domain / Hostname / IP *</label>
+          <div style="position: relative;">
+            <input type="text" id="live_host" name="live_host" class="form-control" placeholder="e.g. github.com, api.stripe.com:443, or internal host" value="github.com" required style="padding-left: 36px; font-family: monospace; font-size: 13.5px;">
+            <span style="position: absolute; left: 12px; top: 10px; color: var(--text-muted);">🔒</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+            Quick Presets: 
+            <a href="javascript:void(0)" onclick="setLiveTarget('github.com')" style="color: var(--silver-bright); text-decoration: underline; margin-right: 8px;">github.com</a>
+            <a href="javascript:void(0)" onclick="setLiveTarget('cloudflare.com')" style="color: var(--silver-bright); text-decoration: underline; margin-right: 8px;">cloudflare.com</a>
+            <a href="javascript:void(0)" onclick="setLiveTarget('google.com')" style="color: var(--silver-bright); text-decoration: underline; margin-right: 8px;">google.com</a>
+            <a href="javascript:void(0)" onclick="setLiveTarget('api.stripe.com')" style="color: var(--silver-bright); text-decoration: underline;">api.stripe.com</a>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="live_sensitivity">Data Sensitivity Handled by Host</label>
+            <select id="live_sensitivity" name="live_sensitivity" class="form-control">
+              <option value="Critical" selected>Critical (PII, Financial, Biometric, Regulated)</option>
+              <option value="High">High (Proprietary IP, Auth Tokens, Strategic)</option>
+              <option value="Medium">Medium (Internal Operational Data)</option>
+              <option value="Low">Low (Public or Static Web Content)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="live_lifetime">Data Confidentiality Retention Horizon</label>
+            <select id="live_lifetime" name="live_lifetime" class="form-control">
+              <option value="20+ years" selected>20+ years (Permanent / Maximum HNDL liability)</option>
+              <option value="10-20 years">10–20 years (High HNDL risk window)</option>
+              <option value="5-10 years">5–10 years (Medium risk window)</option>
+              <option value="1-5 years">1–5 years (Transient data)</option>
+              <option value="<1 year">&lt;1 year (Ephemeral / No HNDL risk)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="live_exposure">Network Exposure Tier</label>
+          <select id="live_exposure" name="live_exposure" class="form-control">
+            <option value="Internet" selected>Internet-Facing (Publicly accessible / Active optical tap risk)</option>
+            <option value="Cloud">Cloud Multi-Tenant / VPC Ingress</option>
+            <option value="Internal">Internal Corporate Subnetwork</option>
+            <option value="Air-gapped">Air-Gapped / Isolated Segment</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>⚡ Execute Live TLS Handshake & AI Risk Scan</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- 2. MANUAL PARAMETER MODELING FORM -->
+    <div id="manual-scan-panel" style="display: none;">
+      <div class="card-header-clean">
+        <div>
+          <h3 class="card-title">Manual Cryptographic Modeling</h3>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0 0;">Specify custom cipher suites and key sizes to model offline or internal asset postures.</p>
+        </div>
+        <span class="badge badge-neutral">Offline Model</span>
+      </div>
+
+      <form hx-post="/partials/scanner/run"
+            hx-target="#scan-results-target"
+            hx-indicator="#scan-loading-indicator">
+        
+        <div class="form-group">
+          <label class="form-label" for="asset_name">Asset Name / Service Identifier *</label>
+          <input type="text" id="asset_name" name="asset_name" class="form-control" placeholder="e.g. Payment Token Vault / API Edge Ingress" value="Authentication Token Server (OAuth)" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="asset_type">Asset Type</label>
+            <select id="asset_type" name="asset_type" class="form-control">
+              <option value="Database">Database (Encrypted Storage)</option>
+              <option value="Application" selected>Application / Service</option>
+              <option value="API Gateway">API Gateway / Edge Ingress</option>
+              <option value="Internal VPN">Internal VPN Gateway</option>
+              <option value="Cloud Storage">Cloud Storage / Object Store</option>
+              <option value="Email Server">Email / S/MIME Server</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="endpoint">Endpoint / Hostname</label>
+            <input type="text" id="endpoint" name="endpoint" class="form-control" placeholder="auth.acmecorp.com" value="auth.acmecorp.com:443">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="algorithm">Encryption Algorithm</label>
+            <select id="algorithm" name="algorithm" class="form-control">
+              <option value="RSA-2048" selected>RSA-2048 (Classical Asymmetric - Quantum Broken)</option>
+              <option value="RSA-3072">RSA-3072 (Classical Asymmetric - Quantum Broken)</option>
+              <option value="ECC">ECC (ECDSA P-256 / P-384 - Quantum Broken)</option>
+              <option value="AES-128">AES-128 (Symmetric - Weakened by Grover)</option>
+              <option value="AES-256">AES-256 (Symmetric - Quantum Resistant)</option>
+              <option value="SHA-256">SHA-256 (Hash - Quantum Resistant)</option>
+              <option value="ML-KEM-768">ML-KEM-768 (NIST FIPS 203 PQC - Quantum Safe)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="key_size">Key Size (bits)</label>
+            <select id="key_size" name="key_size" class="form-control">
+              <option value="2048" selected>2048 bits</option>
+              <option value="3072">3072 bits</option>
+              <option value="4096">4096 bits</option>
+              <option value="256">256 bits</option>
+              <option value="384">384 bits</option>
+              <option value="128">128 bits</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="sensitivity">Data Sensitivity Classification</label>
+            <select id="sensitivity" name="sensitivity" class="form-control">
+              <option value="Critical" selected>Critical (PII, Financial, Biometric, Regulated)</option>
+              <option value="High">High (Proprietary Business IP, Strategic Docs)</option>
+              <option value="Medium">Medium (Internal Operational Data)</option>
+              <option value="Low">Low (Public or Low-Impact Data)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="lifetime">Confidentiality Lifetime (Retention)</label>
+            <select id="lifetime" name="lifetime" class="form-control">
+              <option value="20+ years" selected>20+ years (Permanent / Extreme HNDL risk)</option>
+              <option value="10-20 years">10–20 years (High HNDL risk)</option>
+              <option value="5-10 years">5–10 years (Moderate HNDL risk)</option>
+              <option value="1-5 years">1–5 years (Transient risk)</option>
+              <option value="<1 year">&lt;1 year (Ephemeral)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="exposure">Network Exposure Level</label>
+          <select id="exposure" name="exposure" class="form-control">
+            <option value="Internet" selected>Internet-Facing (Publicly accessible / Active intercept risk)</option>
+            <option value="Cloud">Cloud Ingress / Multi-tenant hosted</option>
+            <option value="Internal">Internal Enterprise Network</option>
+            <option value="Air-gapped">Air-gapped / Isolated Segment</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+          Execute Quantum Risk Scan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scanner Methodology Info -->
+  <div>
+    <div class="card" style="background-color: var(--bg-card-subtle); border-color: var(--border-card);">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--silver-bright)" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <h3 style="font-size: 15px; font-weight: 700; color: #FFFFFF;">Quantum Risk Modeling Engine</h3>
+      </div>
+      <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+        QuantumShield connects in real-time or accepts inventory parameters to score assets across 4 core risk vectors:
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12.5px;">
+        <div style="padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+          <strong style="color: #FFFFFF;">1. Algorithmic Vulnerability (35%)</strong>
+          <div style="color: var(--text-muted); margin-top: 2px;">Shor's polynomial factoring vs. Grover's quadratic key search degradation.</div>
+        </div>
+        <div style="padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+          <strong style="color: #FFFFFF;">2. Data Sensitivity (25%)</strong>
+          <div style="color: var(--text-muted); margin-top: 2px;">Regulatory compliance liabilities (GDPR, HIPAA, PCI-DSS, ITAR).</div>
+        </div>
+        <div style="padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+          <strong style="color: #FFFFFF;">3. Confidentiality Lifetime (20%)</strong>
+          <div style="color: var(--text-muted); margin-top: 2px;">Mosca's Theorem: Security shelf-life vs. CRQC arrival timeline.</div>
+        </div>
+        <div style="padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+          <strong style="color: #FFFFFF;">4. Exposure Surface & Blast Radius (20%)</strong>
+          <div style="color: var(--text-muted); margin-top: 2px;">Network accessibility and inter-service dependency impact.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic HTMX Output Target -->
+<div id="scan-loading-indicator" class="htmx-indicator">
+  {% include "partials/_scan_progress.html" %}
+</div>
+
+<div id="scan-results-target">
+  <!-- Scan results dynamically injected here via HTMX -->
+</div>
+
+<script>
+function switchScanTab(tab) {
+  const livePanel = document.getElementById('live-scan-panel');
+  const manualPanel = document.getElementById('manual-scan-panel');
+  const liveBtn = document.getElementById('tab-live-btn');
+  const manualBtn = document.getElementById('tab-manual-btn');
+
+  if (tab === 'live') {
+    livePanel.style.display = 'block';
+    manualPanel.style.display = 'none';
+    liveBtn.className = 'btn btn-primary btn-sm';
+    manualBtn.className = 'btn btn-secondary btn-sm';
+  } else {
+    livePanel.style.display = 'none';
+    manualPanel.style.display = 'block';
+    liveBtn.className = 'btn btn-secondary btn-sm';
+    manualBtn.className = 'btn btn-primary btn-sm';
+  }
+}
+
+function setLiveTarget(domain) {
+  document.getElementById('live_host').value = domain;
+}
+</script>
+{% endblock %}

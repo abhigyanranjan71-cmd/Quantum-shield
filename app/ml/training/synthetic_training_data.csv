@@ -1,0 +1,301 @@
+asset_id,asset_name,asset_type,algorithm,key_size,crypto_use_case,sensitivity,confidentiality_years,exposure,description,data_category,dependency_count,risk_score,severity,sensitivity_label
+SYN-0000,API_000,API,ECDHE,0,symmetric_encryption,Low,21,Internal,A low sensitivity API for financial data.,Financial data,6,70,High,Low
+SYN-0001,service_001,service,ECDHE,0,digital_signature,Critical,21,Partner,A critical sensitivity service for operational.,Operational,3,90,Critical,Critical
+SYN-0002,API_002,API,RSA-2048,2048,unknown,Medium,24,Internet-facing,A medium sensitivity API for pii.,PII,5,84,Critical,Medium
+SYN-0003,cloud_storage_003,cloud_storage,RSA-2048,2048,key_establishment,Low,22,Internal,A low sensitivity cloud_storage for financial data.,Financial data,8,70,High,Low
+SYN-0004,API_004,API,RSA-1024,1024,digital_signature,Medium,16,Internet-facing,A medium sensitivity API for operational.,Operational,2,82,Critical,Medium
+SYN-0005,vpn_gateway_005,vpn_gateway,ECDHE,0,unknown,Low,5,Partner,A low sensitivity vpn_gateway for financial data.,Financial data,2,53,Medium,Low
+SYN-0006,service_006,service,AES-256,256,digital_signature,High,25,Internet-facing,A high sensitivity service for ip.,IP,1,60,High,High
+SYN-0007,email_server_007,email_server,ECDHE,0,key_establishment,Critical,15,Internet-facing,A critical sensitivity email_server for public.,Public,6,92,Critical,Critical
+SYN-0008,web_application_008,web application,AES-256,256,symmetric_encryption,Low,17,Internet-facing,A low sensitivity web application for ip.,IP,3,50,Medium,Low
+SYN-0009,file_storage_009,file storage,RSA-2048,2048,digital_signature,Medium,22,Partner,A medium sensitivity file storage for authentication.,Authentication,9,80,Critical,Medium
+SYN-0010,certificate_010,certificate,ECDSA-P256,256,key_establishment,Critical,12,Internal,A critical sensitivity certificate for pii.,PII,1,77,High,Critical
+SYN-0011,cloud_storage_011,cloud_storage,ECDHE,0,symmetric_encryption,Low,15,Internal,A low sensitivity cloud_storage for pii.,PII,7,65,High,Low
+SYN-0012,certificate_012,certificate,ECDSA-P256,256,key_establishment,Medium,21,Internal,A medium sensitivity certificate for public.,Public,1,69,High,Medium
+SYN-0013,email_server_013,email_server,ECDSA-P256,256,hashing,Medium,13,Internal,A medium sensitivity email_server for pii.,PII,8,70,High,Medium
+SYN-0014,API_014,API,RSA-1024,1024,unknown,Critical,9,Internet-facing,A critical sensitivity API for public.,Public,7,91,Critical,Critical
+SYN-0015,certificate_015,certificate,ECDHE,0,key_establishment,High,19,Internet-facing,A high sensitivity certificate for operational.,Operational,0,80,Critical,High
+SYN-0016,database_016,database,AES-256,256,symmetric_encryption,Medium,10,Internal,A medium sensitivity database for operational.,Operational,6,44,Medium,Medium
+SYN-0017,API_017,API,AES-256,256,key_establishment,Low,12,Internal,A low sensitivity API for operational.,Operational,1,34,Low,Low
+SYN-0018,cloud_storage_018,cloud_storage,RSA-2048,2048,hashing,High,5,Internal,A high sensitivity cloud_storage for public.,Public,2,63,High,High
+SYN-0019,certificate_019,certificate,ECDSA-P256,256,symmetric_encryption,High,3,Internal,A high sensitivity certificate for authentication.,Authentication,4,65,High,High
+SYN-0020,certificate_020,certificate,ML-KEM,0,symmetric_encryption,Low,23,Internal,A low sensitivity certificate for operational.,Operational,6,50,Medium,Low
+SYN-0021,API_021,API,RSA-2048,2048,unknown,Medium,13,Internet-facing,A medium sensitivity API for authentication.,Authentication,2,73,High,Medium
+SYN-0022,service_022,service,RSA-2048,2048,hashing,Medium,4,Partner,A medium sensitivity service for authentication.,Authentication,4,64,High,Medium
+SYN-0023,cloud_storage_023,cloud_storage,RSA-2048,2048,unknown,High,4,Internal,A high sensitivity cloud_storage for public.,Public,6,69,High,High
+SYN-0024,service_024,service,RSA-1024,1024,key_establishment,Critical,13,Internal,A critical sensitivity service for healthcare.,Healthcare,8,88,Critical,Critical
+SYN-0025,service_025,service,RSA-2048,2048,symmetric_encryption,High,20,Internet-facing,A high sensitivity service for financial data.,Financial data,9,90,Critical,High
+SYN-0026,cloud_storage_026,cloud_storage,RSA-2048,2048,key_establishment,High,1,Internal,A high sensitivity cloud_storage for public.,Public,8,65,High,High
+SYN-0027,service_027,service,AES-256,256,digital_signature,Critical,3,Partner,A critical sensitivity service for healthcare.,Healthcare,6,54,Medium,Critical
+SYN-0028,email_server_028,email_server,RSA-2048,2048,hashing,Medium,1,Partner,A medium sensitivity email_server for ip.,IP,2,56,Medium,Medium
+SYN-0029,web_application_029,web application,RSA-1024,1024,digital_signature,High,24,Internet-facing,A high sensitivity web application for public.,Public,8,94,Critical,High
+SYN-0030,service_030,service,ECDHE,0,unknown,Critical,12,Internet-facing,A critical sensitivity service for public.,Public,6,92,Critical,Critical
+SYN-0031,cloud_storage_031,cloud_storage,ECDSA-P256,256,symmetric_encryption,High,17,Internet-facing,A high sensitivity cloud_storage for ip.,IP,0,79,High,High
+SYN-0032,service_032,service,ML-KEM,0,unknown,High,1,Internet-facing,A high sensitivity service for authentication.,Authentication,0,48,Medium,High
+SYN-0033,email_server_033,email_server,RSA-2048,2048,key_establishment,Critical,6,Partner,A critical sensitivity email_server for pii.,PII,6,84,Critical,Critical
+SYN-0034,API_034,API,AES-256,256,digital_signature,Medium,6,Internet-facing,A medium sensitivity API for authentication.,Authentication,7,51,Medium,Medium
+SYN-0035,cloud_storage_035,cloud_storage,ECDSA-P256,256,hashing,Low,16,Partner,A low sensitivity cloud_storage for pii.,PII,0,61,High,Low
+SYN-0036,cloud_storage_036,cloud_storage,RSA-2048,2048,unknown,Medium,3,Internal,A medium sensitivity cloud_storage for government.,Government,3,61,High,Medium
+SYN-0037,file_storage_037,file storage,ECDHE,0,key_establishment,High,19,Internal,A high sensitivity file storage for financial data.,Financial data,3,81,Critical,High
+SYN-0038,vpn_gateway_038,vpn_gateway,AES-256,256,symmetric_encryption,Critical,7,Internal,A critical sensitivity vpn_gateway for public.,Public,1,50,Medium,Critical
+SYN-0039,API_039,API,SHA-256,256,hashing,Medium,18,Internal,A medium sensitivity API for public.,Public,6,56,Medium,Medium
+SYN-0040,web_application_040,web application,ECDSA-P256,256,key_establishment,Medium,16,Internet-facing,A medium sensitivity web application for government.,Government,9,82,Critical,Medium
+SYN-0041,file_storage_041,file storage,Unknown,0,unknown,Medium,1,Internet-facing,A medium sensitivity file storage for authentication.,Authentication,4,50,Medium,Medium
+SYN-0042,API_042,API,RSA-3072,3072,unknown,Medium,3,Partner,A medium sensitivity API for public.,Public,2,46,Medium,Medium
+SYN-0043,payment_system_043,payment_system,AES-256,256,digital_signature,Low,24,Internal,A low sensitivity payment_system for operational.,Operational,0,35,Low,Low
+SYN-0044,certificate_044,certificate,AES-256,256,unknown,Critical,6,Internet-facing,A critical sensitivity certificate for authentication.,Authentication,7,63,High,Critical
+SYN-0045,vpn_gateway_045,vpn_gateway,AES-256,256,unknown,Critical,3,Internet-facing,A critical sensitivity vpn_gateway for financial data.,Financial data,8,58,Medium,Critical
+SYN-0046,certificate_046,certificate,RSA-2048,2048,key_establishment,Critical,22,Partner,A critical sensitivity certificate for government.,Government,2,87,Critical,Critical
+SYN-0047,API_047,API,AES-256,256,symmetric_encryption,High,1,Internal,A high sensitivity API for healthcare.,Healthcare,4,38,Low,High
+SYN-0048,service_048,service,RSA-2048,2048,digital_signature,High,3,Internal,A high sensitivity service for financial data.,Financial data,0,59,Medium,High
+SYN-0049,payment_system_049,payment_system,ECDHE,0,key_establishment,Medium,22,Partner,A medium sensitivity payment_system for pii.,PII,6,80,Critical,Medium
+SYN-0050,email_server_050,email_server,RSA-1024,1024,unknown,Medium,19,Internal,A medium sensitivity email_server for pii.,PII,5,81,Critical,Medium
+SYN-0051,web_application_051,web application,RSA-3072,3072,hashing,High,1,Partner,A high sensitivity web application for authentication.,Authentication,0,37,Low,High
+SYN-0052,vpn_gateway_052,vpn_gateway,RSA-2048,2048,symmetric_encryption,Medium,3,Internet-facing,A medium sensitivity vpn_gateway for authentication.,Authentication,0,60,High,Medium
+SYN-0053,vpn_gateway_053,vpn_gateway,RSA-2048,2048,digital_signature,Low,14,Partner,A low sensitivity vpn_gateway for ip.,IP,4,65,High,Low
+SYN-0054,vpn_gateway_054,vpn_gateway,SHA-256,256,symmetric_encryption,Medium,17,Internal,A medium sensitivity vpn_gateway for operational.,Operational,4,55,Medium,Medium
+SYN-0055,cloud_storage_055,cloud_storage,ECDSA-P256,256,hashing,Low,21,Internet-facing,A low sensitivity cloud_storage for healthcare.,Healthcare,6,75,High,Low
+SYN-0056,vpn_gateway_056,vpn_gateway,RSA-1024,1024,key_establishment,High,10,Partner,A high sensitivity vpn_gateway for government.,Government,5,81,Critical,High
+SYN-0057,service_057,service,AES-256,256,key_establishment,Medium,15,Internet-facing,A medium sensitivity service for operational.,Operational,5,55,Medium,Medium
+SYN-0058,certificate_058,certificate,ECDHE,0,unknown,High,17,Internet-facing,A high sensitivity certificate for financial data.,Financial data,7,90,Critical,High
+SYN-0059,vpn_gateway_059,vpn_gateway,AES-256,256,unknown,Medium,10,Partner,A medium sensitivity vpn_gateway for operational.,Operational,6,47,Medium,Medium
+SYN-0060,service_060,service,ECDHE,0,key_establishment,High,7,Internal,A high sensitivity service for financial data.,Financial data,8,74,High,High
+SYN-0061,database_061,database,AES-256,256,key_establishment,Critical,14,Internet-facing,A critical sensitivity database for operational.,Operational,2,61,High,Critical
+SYN-0062,database_062,database,ECDHE,0,key_establishment,High,23,Internet-facing,A high sensitivity database for healthcare.,Healthcare,5,90,Critical,High
+SYN-0063,vpn_gateway_063,vpn_gateway,ECDHE,0,symmetric_encryption,Critical,22,Internal,A critical sensitivity vpn_gateway for operational.,Operational,9,90,Critical,Critical
+SYN-0064,email_server_064,email_server,SHA-256,256,unknown,High,15,Internet-facing,A high sensitivity email_server for operational.,Operational,5,71,High,High
+SYN-0065,web_application_065,web application,ECDSA-P256,256,digital_signature,High,12,Internal,A high sensitivity web application for government.,Government,4,74,High,High
+SYN-0066,email_server_066,email_server,ECDSA-P256,256,digital_signature,Low,15,Internet-facing,A low sensitivity email_server for ip.,IP,2,64,High,Low
+SYN-0067,API_067,API,AES-256,256,hashing,Medium,10,Internal,A medium sensitivity API for pii.,PII,2,38,Low,Medium
+SYN-0068,certificate_068,certificate,AES-128,128,hashing,High,23,Partner,A high sensitivity certificate for ip.,IP,9,65,High,High
+SYN-0069,email_server_069,email_server,RSA-2048,2048,key_establishment,Low,9,Internal,A low sensitivity email_server for financial data.,Financial data,4,58,Medium,Low
+SYN-0070,database_070,database,RSA-2048,2048,symmetric_encryption,Low,22,Partner,A low sensitivity database for ip.,IP,8,73,High,Low
+SYN-0071,API_071,API,AES-256,256,digital_signature,High,7,Internal,A high sensitivity API for operational.,Operational,4,47,Medium,High
+SYN-0072,service_072,service,AES-256,256,digital_signature,High,16,Internet-facing,A high sensitivity service for government.,Government,2,60,High,High
+SYN-0073,cloud_storage_073,cloud_storage,AES-128,128,symmetric_encryption,Critical,5,Internet-facing,A critical sensitivity cloud_storage for authentication.,Authentication,0,53,Medium,Critical
+SYN-0074,email_server_074,email_server,ECDHE,0,key_establishment,Low,16,Internet-facing,A low sensitivity email_server for operational.,Operational,9,77,High,Low
+SYN-0075,email_server_075,email_server,AES-128,128,key_establishment,Low,5,Partner,A low sensitivity email_server for pii.,PII,6,52,Medium,Low
+SYN-0076,vpn_gateway_076,vpn_gateway,RSA-2048,2048,key_establishment,Low,20,Internal,A low sensitivity vpn_gateway for financial data.,Financial data,9,70,High,Low
+SYN-0077,service_077,service,AES-256,256,hashing,Medium,5,Internal,A medium sensitivity service for authentication.,Authentication,3,36,Low,Medium
+SYN-0078,email_server_078,email_server,AES-256,256,digital_signature,Low,20,Internal,A low sensitivity email_server for government.,Government,7,45,Medium,Low
+SYN-0079,cloud_storage_079,cloud_storage,AES-256,256,digital_signature,Medium,19,Internet-facing,A medium sensitivity cloud_storage for financial data.,Financial data,4,57,Medium,Medium
+SYN-0080,cloud_storage_080,cloud_storage,AES-256,256,hashing,Low,11,Internal,A low sensitivity cloud_storage for financial data.,Financial data,1,34,Low,Low
+SYN-0081,file_storage_081,file storage,RSA-2048,2048,symmetric_encryption,Medium,8,Partner,A medium sensitivity file storage for government.,Government,9,71,High,Medium
+SYN-0082,cloud_storage_082,cloud_storage,AES-256,256,digital_signature,High,7,Internet-facing,A high sensitivity cloud_storage for government.,Government,3,54,Medium,High
+SYN-0083,service_083,service,AES-256,256,digital_signature,High,24,Internal,A high sensitivity service for public.,Public,3,56,Medium,High
+SYN-0084,database_084,database,ECDHE,0,symmetric_encryption,Low,5,Partner,A low sensitivity database for financial data.,Financial data,8,59,Medium,Low
+SYN-0085,database_085,database,ECDSA-P256,256,unknown,Medium,4,Internal,A medium sensitivity database for financial data.,Financial data,1,55,Medium,Medium
+SYN-0086,email_server_086,email_server,RSA-1024,1024,key_establishment,Medium,5,Internal,A medium sensitivity email_server for authentication.,Authentication,0,57,Medium,Medium
+SYN-0087,vpn_gateway_087,vpn_gateway,AES-256,256,digital_signature,Medium,17,Internet-facing,A medium sensitivity vpn_gateway for pii.,PII,0,50,Medium,Medium
+SYN-0088,API_088,API,ECDSA-P256,256,digital_signature,Low,19,Partner,A low sensitivity API for pii.,PII,0,61,High,Low
+SYN-0089,cloud_storage_089,cloud_storage,RSA-2048,2048,unknown,Low,9,Internal,A low sensitivity cloud_storage for pii.,PII,6,61,High,Low
+SYN-0090,service_090,service,ML-KEM,0,unknown,Medium,15,Partner,A medium sensitivity service for financial data.,Financial data,4,59,Medium,Medium
+SYN-0091,API_091,API,RSA-2048,2048,unknown,Medium,21,Internal,A medium sensitivity API for ip.,IP,3,75,High,Medium
+SYN-0092,payment_system_092,payment_system,RSA-3072,3072,symmetric_encryption,Medium,21,Internet-facing,A medium sensitivity payment_system for healthcare.,Healthcare,9,65,High,Medium
+SYN-0093,service_093,service,ML-KEM,0,digital_signature,Low,3,Internet-facing,A low sensitivity service for healthcare.,Healthcare,6,54,Medium,Low
+SYN-0094,file_storage_094,file storage,ECDSA-P256,256,digital_signature,Medium,9,Internal,A medium sensitivity file storage for ip.,IP,9,66,High,Medium
+SYN-0095,file_storage_095,file storage,SHA-256,256,symmetric_encryption,Low,14,Internal,A low sensitivity file storage for government.,Government,7,45,Medium,Low
+SYN-0096,API_096,API,RSA-2048,2048,hashing,Low,5,Internal,A low sensitivity API for financial data.,Financial data,4,53,Medium,Low
+SYN-0097,payment_system_097,payment_system,RSA-2048,2048,key_establishment,Medium,22,Internal,A medium sensitivity payment_system for pii.,PII,3,75,High,Medium
+SYN-0098,vpn_gateway_098,vpn_gateway,RSA-2048,2048,unknown,Low,4,Internal,A low sensitivity vpn_gateway for operational.,Operational,5,56,Medium,Low
+SYN-0099,file_storage_099,file storage,AES-256,256,symmetric_encryption,High,7,Partner,A high sensitivity file storage for authentication.,Authentication,9,53,Medium,High
+SYN-0100,API_100,API,RSA-3072,3072,symmetric_encryption,Critical,13,Partner,A critical sensitivity API for operational.,Operational,1,62,High,Critical
+SYN-0101,file_storage_101,file storage,ECDSA-P256,256,hashing,Critical,9,Internet-facing,A critical sensitivity file storage for authentication.,Authentication,6,86,Critical,Critical
+SYN-0102,vpn_gateway_102,vpn_gateway,AES-256,256,unknown,Medium,17,Internal,A medium sensitivity vpn_gateway for public.,Public,8,53,Medium,Medium
+SYN-0103,vpn_gateway_103,vpn_gateway,SHA-256,256,unknown,High,12,Internal,A high sensitivity vpn_gateway for financial data.,Financial data,4,62,High,High
+SYN-0104,file_storage_104,file storage,RSA-2048,2048,digital_signature,Low,4,Internal,A low sensitivity file storage for pii.,PII,2,50,Medium,Low
+SYN-0105,file_storage_105,file storage,AES-256,256,key_establishment,Critical,17,Internet-facing,A critical sensitivity file storage for pii.,PII,0,62,High,Critical
+SYN-0106,vpn_gateway_106,vpn_gateway,AES-256,256,symmetric_encryption,Medium,25,Internal,A medium sensitivity vpn_gateway for authentication.,Authentication,9,53,Medium,Medium
+SYN-0107,file_storage_107,file storage,ML-KEM,0,symmetric_encryption,Low,21,Partner,A low sensitivity file storage for operational.,Operational,7,53,Medium,Low
+SYN-0108,service_108,service,RSA-2048,2048,unknown,Medium,18,Partner,A medium sensitivity service for public.,Public,4,78,High,Medium
+SYN-0109,email_server_109,email_server,ML-KEM,0,key_establishment,Low,17,Internal,A low sensitivity email_server for public.,Public,8,63,High,Low
+SYN-0110,API_110,API,ECDHE,0,symmetric_encryption,Low,13,Internal,A low sensitivity API for ip.,IP,2,59,Medium,Low
+SYN-0111,database_111,database,AES-128,128,symmetric_encryption,Low,15,Internal,A low sensitivity database for financial data.,Financial data,8,45,Medium,Low
+SYN-0112,web_application_112,web application,ECDHE,0,digital_signature,Low,13,Internal,A low sensitivity web application for public.,Public,4,62,High,Low
+SYN-0113,email_server_113,email_server,RSA-2048,2048,unknown,High,15,Internal,A high sensitivity email_server for ip.,IP,0,68,High,High
+SYN-0114,database_114,database,ECDHE,0,key_establishment,Medium,17,Partner,A medium sensitivity database for pii.,PII,0,70,High,Medium
+SYN-0115,web_application_115,web application,ECDSA-P256,256,symmetric_encryption,High,16,Internet-facing,A high sensitivity web application for financial data.,Financial data,6,89,Critical,High
+SYN-0116,payment_system_116,payment_system,SHA-256,256,hashing,Low,6,Internal,A low sensitivity payment_system for authentication.,Authentication,2,34,Low,Low
+SYN-0117,web_application_117,web application,ECDSA-P256,256,symmetric_encryption,Medium,10,Internal,A medium sensitivity web application for financial data.,Financial data,2,60,High,Medium
+SYN-0118,certificate_118,certificate,RSA-2048,2048,symmetric_encryption,High,19,Internet-facing,A high sensitivity certificate for financial data.,Financial data,3,88,Critical,High
+SYN-0119,service_119,service,RSA-2048,2048,key_establishment,Medium,8,Internal,A medium sensitivity service for operational.,Operational,6,68,High,Medium
+SYN-0120,certificate_120,certificate,AES-256,256,unknown,Medium,18,Internal,A medium sensitivity certificate for ip.,IP,0,43,Medium,Medium
+SYN-0121,web_application_121,web application,ECDSA-P256,256,digital_signature,Medium,25,Internal,A medium sensitivity web application for operational.,Operational,0,65,High,Medium
+SYN-0122,web_application_122,web application,RSA-2048,2048,key_establishment,Critical,21,Internal,A critical sensitivity web application for ip.,IP,1,84,Critical,Critical
+SYN-0123,web_application_123,web application,AES-128,128,hashing,Low,2,Internal,A low sensitivity web application for healthcare.,Healthcare,5,31,Low,Low
+SYN-0124,service_124,service,AES-256,256,digital_signature,Medium,19,Internal,A medium sensitivity service for public.,Public,1,47,Medium,Medium
+SYN-0125,API_125,API,ECDHE,0,key_establishment,Medium,23,Internal,A medium sensitivity API for ip.,IP,9,77,High,Medium
+SYN-0126,email_server_126,email_server,SHA-256,256,digital_signature,Low,24,Internet-facing,A low sensitivity email_server for operational.,Operational,0,58,Medium,Low
+SYN-0127,email_server_127,email_server,ECDSA-P256,256,symmetric_encryption,High,2,Partner,A high sensitivity email_server for healthcare.,Healthcare,5,67,High,High
+SYN-0128,service_128,service,ECDSA-P256,256,key_establishment,High,16,Internal,A high sensitivity service for operational.,Operational,2,76,High,High
+SYN-0129,service_129,service,ECDSA-P256,256,symmetric_encryption,High,11,Internal,A high sensitivity service for ip.,IP,5,77,High,High
+SYN-0130,file_storage_130,file storage,AES-256,256,symmetric_encryption,Critical,25,Internal,A critical sensitivity file storage for pii.,PII,2,59,Medium,Critical
+SYN-0131,certificate_131,certificate,SHA-256,256,unknown,Medium,19,Internal,A medium sensitivity certificate for ip.,IP,2,57,Medium,Medium
+SYN-0132,certificate_132,certificate,AES-128,128,key_establishment,High,22,Partner,A high sensitivity certificate for financial data.,Financial data,4,77,High,High
+SYN-0133,file_storage_133,file storage,ECDSA-P256,256,unknown,Medium,14,Partner,A medium sensitivity file storage for authentication.,Authentication,1,67,High,Medium
+SYN-0134,file_storage_134,file storage,RSA-2048,2048,key_establishment,High,25,Partner,A high sensitivity file storage for financial data.,Financial data,8,86,Critical,High
+SYN-0135,payment_system_135,payment_system,AES-256,256,symmetric_encryption,Medium,16,Internet-facing,A medium sensitivity payment_system for ip.,IP,0,50,Medium,Medium
+SYN-0136,certificate_136,certificate,RSA-1024,1024,unknown,Low,20,Internal,A low sensitivity certificate for ip.,IP,7,73,High,Low
+SYN-0137,vpn_gateway_137,vpn_gateway,ECDSA-P256,256,hashing,Medium,24,Partner,A medium sensitivity vpn_gateway for pii.,PII,1,72,High,Medium
+SYN-0138,payment_system_138,payment_system,AES-256,256,symmetric_encryption,Critical,7,Internet-facing,A critical sensitivity payment_system for operational.,Operational,2,57,Medium,Critical
+SYN-0139,database_139,database,SHA-256,256,key_establishment,Medium,13,Partner,A medium sensitivity database for ip.,IP,1,62,High,Medium
+SYN-0140,vpn_gateway_140,vpn_gateway,ECDHE,0,symmetric_encryption,Medium,25,Internet-facing,A medium sensitivity vpn_gateway for operational.,Operational,6,84,Critical,Medium
+SYN-0141,cloud_storage_141,cloud_storage,ECDHE,0,symmetric_encryption,Critical,7,Partner,A critical sensitivity cloud_storage for pii.,PII,5,84,Critical,Critical
+SYN-0142,payment_system_142,payment_system,ECDHE,0,key_establishment,Critical,20,Internal,A critical sensitivity payment_system for healthcare.,Healthcare,8,90,Critical,Critical
+SYN-0143,file_storage_143,file storage,AES-256,256,hashing,Medium,15,Partner,A medium sensitivity file storage for public.,Public,3,48,Medium,Medium
+SYN-0144,certificate_144,certificate,ECDSA-P256,256,symmetric_encryption,Medium,17,Internal,A medium sensitivity certificate for ip.,IP,2,69,High,Medium
+SYN-0145,vpn_gateway_145,vpn_gateway,ECDHE,0,digital_signature,High,2,Internal,A high sensitivity vpn_gateway for authentication.,Authentication,7,65,High,High
+SYN-0146,cloud_storage_146,cloud_storage,ECDSA-P256,256,digital_signature,High,21,Internal,A high sensitivity cloud_storage for ip.,IP,5,82,Critical,High
+SYN-0147,payment_system_147,payment_system,RSA-2048,2048,hashing,High,11,Partner,A high sensitivity payment_system for public.,Public,7,81,Critical,High
+SYN-0148,vpn_gateway_148,vpn_gateway,SHA-256,256,symmetric_encryption,Critical,8,Partner,A critical sensitivity vpn_gateway for financial data.,Financial data,4,62,High,Critical
+SYN-0149,file_storage_149,file storage,Unknown,0,hashing,Critical,11,Partner,A critical sensitivity file storage for operational.,Operational,3,64,High,Critical
+SYN-0150,payment_system_150,payment_system,RSA-2048,2048,hashing,Low,6,Partner,A low sensitivity payment_system for healthcare.,Healthcare,2,58,Medium,Low
+SYN-0151,email_server_151,email_server,AES-128,128,digital_signature,Medium,19,Partner,A medium sensitivity email_server for government.,Government,4,69,High,Medium
+SYN-0152,vpn_gateway_152,vpn_gateway,RSA-2048,2048,digital_signature,High,1,Partner,A high sensitivity vpn_gateway for government.,Government,3,66,High,High
+SYN-0153,API_153,API,RSA-2048,2048,unknown,Critical,6,Internal,A critical sensitivity API for public.,Public,4,78,High,Critical
+SYN-0154,payment_system_154,payment_system,ECDSA-P256,256,key_establishment,Low,3,Partner,A low sensitivity payment_system for healthcare.,Healthcare,0,47,Medium,Low
+SYN-0155,service_155,service,ECDHE,0,digital_signature,High,10,Partner,A high sensitivity service for public.,Public,1,71,High,High
+SYN-0156,service_156,service,ECDHE,0,key_establishment,Low,5,Internet-facing,A low sensitivity service for authentication.,Authentication,8,63,High,Low
+SYN-0157,database_157,database,AES-128,128,hashing,Medium,23,Partner,A medium sensitivity database for operational.,Operational,2,53,Medium,Medium
+SYN-0158,payment_system_158,payment_system,ECDHE,0,hashing,Low,12,Internal,A low sensitivity payment_system for pii.,PII,1,59,Medium,Low
+SYN-0159,cloud_storage_159,cloud_storage,RSA-2048,2048,hashing,Medium,12,Internal,A medium sensitivity cloud_storage for operational.,Operational,2,66,High,Medium
+SYN-0160,email_server_160,email_server,RSA-2048,2048,digital_signature,Medium,8,Internal,A medium sensitivity email_server for ip.,IP,8,68,High,Medium
+SYN-0161,web_application_161,web application,AES-128,128,key_establishment,Medium,5,Internal,A medium sensitivity web application for financial data.,Financial data,4,54,Medium,Medium
+SYN-0162,cloud_storage_162,cloud_storage,RSA-2048,2048,digital_signature,Medium,25,Internal,A medium sensitivity cloud_storage for operational.,Operational,9,77,High,Medium
+SYN-0163,vpn_gateway_163,vpn_gateway,ECDHE,0,key_establishment,Low,14,Partner,A low sensitivity vpn_gateway for government.,Government,2,62,High,Low
+SYN-0164,vpn_gateway_164,vpn_gateway,AES-256,256,key_establishment,Medium,1,Partner,A medium sensitivity vpn_gateway for operational.,Operational,8,38,Low,Medium
+SYN-0165,email_server_165,email_server,ECDHE,0,hashing,High,21,Partner,A high sensitivity email_server for authentication.,Authentication,7,86,Critical,High
+SYN-0166,vpn_gateway_166,vpn_gateway,RSA-2048,2048,hashing,Medium,3,Partner,A medium sensitivity vpn_gateway for healthcare.,Healthcare,6,66,High,Medium
+SYN-0167,payment_system_167,payment_system,AES-256,256,unknown,Medium,15,Internet-facing,A medium sensitivity payment_system for ip.,IP,0,45,Medium,Medium
+SYN-0168,email_server_168,email_server,ECDSA-P256,256,hashing,Low,6,Internal,A low sensitivity email_server for authentication.,Authentication,8,59,Medium,Low
+SYN-0169,email_server_169,email_server,ECDHE,0,digital_signature,High,4,Internal,A high sensitivity email_server for public.,Public,5,69,High,High
+SYN-0170,file_storage_170,file storage,AES-256,256,digital_signature,High,22,Internal,A high sensitivity file storage for government.,Government,5,59,Medium,High
+SYN-0171,file_storage_171,file storage,ECDSA-P256,256,key_establishment,High,20,Partner,A high sensitivity file storage for government.,Government,7,85,Critical,High
+SYN-0172,file_storage_172,file storage,ECDSA-P256,256,symmetric_encryption,Medium,4,Partner,A medium sensitivity file storage for operational.,Operational,1,58,Medium,Medium
+SYN-0173,certificate_173,certificate,RSA-2048,2048,unknown,Medium,11,Internal,A medium sensitivity certificate for healthcare.,Healthcare,4,70,High,Medium
+SYN-0174,API_174,API,AES-128,128,digital_signature,Low,6,Partner,A low sensitivity API for authentication.,Authentication,7,55,Medium,Low
+SYN-0175,service_175,service,ECDHE,0,digital_signature,High,13,Internal,A high sensitivity service for ip.,IP,7,78,High,High
+SYN-0176,service_176,service,ECDSA-P256,256,hashing,Medium,11,Internet-facing,A medium sensitivity service for pii.,PII,3,75,High,Medium
+SYN-0177,cloud_storage_177,cloud_storage,RSA-3072,3072,unknown,Medium,10,Internet-facing,A medium sensitivity cloud_storage for healthcare.,Healthcare,0,51,Medium,Medium
+SYN-0178,email_server_178,email_server,ECDSA-P256,256,key_establishment,Medium,14,Partner,A medium sensitivity email_server for ip.,IP,7,73,High,Medium
+SYN-0179,service_179,service,SHA-256,256,hashing,Low,5,Internet-facing,A low sensitivity service for ip.,IP,4,39,Low,Low
+SYN-0180,payment_system_180,payment_system,RSA-2048,2048,unknown,Critical,1,Internal,A critical sensitivity payment_system for financial data.,Financial data,5,72,High,Critical
+SYN-0181,cloud_storage_181,cloud_storage,ECDSA-P256,256,key_establishment,Medium,9,Partner,A medium sensitivity cloud_storage for government.,Government,4,67,High,Medium
+SYN-0182,certificate_182,certificate,ECDHE,0,hashing,Low,9,Internet-facing,A low sensitivity certificate for public.,Public,2,62,High,Low
+SYN-0183,cloud_storage_183,cloud_storage,ECDHE,0,hashing,Medium,2,Internal,A medium sensitivity cloud_storage for operational.,Operational,6,59,Medium,Medium
+SYN-0184,service_184,service,ECDHE,0,hashing,Medium,11,Partner,A medium sensitivity service for public.,Public,2,69,High,Medium
+SYN-0185,email_server_185,email_server,RSA-2048,2048,hashing,Medium,21,Internet-facing,A medium sensitivity email_server for financial data.,Financial data,7,84,Critical,Medium
+SYN-0186,certificate_186,certificate,ECDHE,0,digital_signature,Medium,18,Internet-facing,A medium sensitivity certificate for ip.,IP,4,82,Critical,Medium
+SYN-0187,email_server_187,email_server,ECDSA-P256,256,unknown,Low,20,Partner,A low sensitivity email_server for authentication.,Authentication,5,71,High,Low
+SYN-0188,vpn_gateway_188,vpn_gateway,SHA-256,256,hashing,Medium,7,Internet-facing,A medium sensitivity vpn_gateway for financial data.,Financial data,0,44,Medium,Medium
+SYN-0189,payment_system_189,payment_system,ECDHE,0,key_establishment,High,24,Partner,A high sensitivity payment_system for financial data.,Financial data,2,80,Critical,High
+SYN-0190,cloud_storage_190,cloud_storage,ECDHE,0,hashing,High,16,Internal,A high sensitivity cloud_storage for authentication.,Authentication,7,83,Critical,High
+SYN-0191,web_application_191,web application,ECDSA-P256,256,symmetric_encryption,High,18,Internal,A high sensitivity web application for financial data.,Financial data,1,76,High,High
+SYN-0192,cloud_storage_192,cloud_storage,ECDSA-P256,256,digital_signature,High,19,Partner,A high sensitivity cloud_storage for healthcare.,Healthcare,3,82,Critical,High
+SYN-0193,email_server_193,email_server,RSA-2048,2048,symmetric_encryption,Low,10,Internal,A low sensitivity email_server for healthcare.,Healthcare,9,61,High,Low
+SYN-0194,cloud_storage_194,cloud_storage,SHA-256,256,hashing,Medium,23,Internal,A medium sensitivity cloud_storage for public.,Public,1,50,Medium,Medium
+SYN-0195,file_storage_195,file storage,SHA-256,256,hashing,High,3,Internal,A high sensitivity file storage for pii.,PII,7,48,Medium,High
+SYN-0196,database_196,database,RSA-2048,2048,symmetric_encryption,Medium,25,Internal,A medium sensitivity database for financial data.,Financial data,4,75,High,Medium
+SYN-0197,service_197,service,RSA-2048,2048,key_establishment,Medium,2,Internet-facing,A medium sensitivity service for pii.,PII,2,60,High,Medium
+SYN-0198,database_198,database,RSA-2048,2048,digital_signature,Medium,11,Internal,A medium sensitivity database for operational.,Operational,3,70,High,Medium
+SYN-0199,database_199,database,RSA-3072,3072,digital_signature,Critical,23,Partner,A critical sensitivity database for authentication.,Authentication,1,78,High,Critical
+SYN-0200,web_application_200,web application,RSA-2048,2048,key_establishment,Critical,19,Internet-facing,A critical sensitivity web application for government.,Government,2,91,Critical,Critical
+SYN-0201,payment_system_201,payment_system,ECDSA-P256,256,hashing,High,15,Internal,A high sensitivity payment_system for operational.,Operational,4,74,High,High
+SYN-0202,file_storage_202,file storage,ECDHE,0,digital_signature,High,23,Partner,A high sensitivity file storage for healthcare.,Healthcare,6,86,Critical,High
+SYN-0203,payment_system_203,payment_system,RSA-1024,1024,digital_signature,Medium,9,Partner,A medium sensitivity payment_system for pii.,PII,1,69,High,Medium
+SYN-0204,file_storage_204,file storage,SHA-256,256,unknown,High,12,Internal,A high sensitivity file storage for pii.,PII,7,64,High,High
+SYN-0205,database_205,database,RSA-2048,2048,unknown,Medium,23,Internal,A medium sensitivity database for public.,Public,0,67,High,Medium
+SYN-0206,cloud_storage_206,cloud_storage,ECDSA-P256,256,digital_signature,Medium,2,Internal,A medium sensitivity cloud_storage for ip.,IP,8,57,Medium,Medium
+SYN-0207,API_207,API,RSA-1024,1024,key_establishment,Critical,4,Internal,A critical sensitivity API for operational.,Operational,9,79,High,Critical
+SYN-0208,file_storage_208,file storage,ECDSA-P256,256,unknown,Critical,11,Internet-facing,A critical sensitivity file storage for pii.,PII,5,90,Critical,Critical
+SYN-0209,database_209,database,RSA-3072,3072,unknown,Critical,6,Internal,A critical sensitivity database for healthcare.,Healthcare,1,61,High,Critical
+SYN-0210,cloud_storage_210,cloud_storage,ECDSA-P256,256,key_establishment,Medium,23,Internal,A medium sensitivity cloud_storage for healthcare.,Healthcare,4,73,High,Medium
+SYN-0211,vpn_gateway_211,vpn_gateway,RSA-2048,2048,key_establishment,Critical,6,Internal,A critical sensitivity vpn_gateway for healthcare.,Healthcare,7,81,Critical,Critical
+SYN-0212,cloud_storage_212,cloud_storage,RSA-1024,1024,key_establishment,Medium,10,Partner,A medium sensitivity cloud_storage for government.,Government,0,65,High,Medium
+SYN-0213,cloud_storage_213,cloud_storage,ECDHE,0,hashing,High,2,Partner,A high sensitivity cloud_storage for healthcare.,Healthcare,5,68,High,High
+SYN-0214,web_application_214,web application,AES-256,256,digital_signature,Critical,21,Internal,A critical sensitivity web application for ip.,IP,7,65,High,Critical
+SYN-0215,vpn_gateway_215,vpn_gateway,ECDHE,0,unknown,Low,8,Internal,A low sensitivity vpn_gateway for public.,Public,2,55,Medium,Low
+SYN-0216,vpn_gateway_216,vpn_gateway,RSA-3072,3072,hashing,High,22,Internal,A high sensitivity vpn_gateway for government.,Government,4,60,High,High
+SYN-0217,cloud_storage_217,cloud_storage,ECDSA-P256,256,symmetric_encryption,High,19,Partner,A high sensitivity cloud_storage for public.,Public,2,79,High,High
+SYN-0218,service_218,service,SHA-256,256,symmetric_encryption,Low,11,Internal,A low sensitivity service for pii.,PII,1,39,Low,Low
+SYN-0219,email_server_219,email_server,AES-256,256,hashing,High,8,Partner,A high sensitivity email_server for operational.,Operational,0,43,Medium,High
+SYN-0220,payment_system_220,payment_system,ECDHE,0,symmetric_encryption,Medium,25,Internal,A medium sensitivity payment_system for ip.,IP,6,77,High,Medium
+SYN-0221,database_221,database,RSA-2048,2048,symmetric_encryption,Critical,19,Internet-facing,A critical sensitivity database for government.,Government,5,97,Critical,Critical
+SYN-0222,web_application_222,web application,ECDSA-P256,256,digital_signature,High,17,Internet-facing,A high sensitivity web application for government.,Government,0,79,High,High
+SYN-0223,certificate_223,certificate,ML-KEM,0,symmetric_encryption,High,16,Internet-facing,A high sensitivity certificate for public.,Public,7,71,High,High
+SYN-0224,file_storage_224,file storage,AES-128,128,unknown,Medium,5,Internal,A medium sensitivity file storage for public.,Public,5,49,Medium,Medium
+SYN-0225,database_225,database,AES-256,256,key_establishment,Low,12,Internal,A low sensitivity database for operational.,Operational,9,40,Medium,Low
+SYN-0226,service_226,service,RSA-2048,2048,hashing,Medium,16,Internet-facing,A medium sensitivity service for ip.,IP,6,84,Critical,Medium
+SYN-0227,vpn_gateway_227,vpn_gateway,Unknown,0,hashing,Medium,7,Partner,A medium sensitivity vpn_gateway for operational.,Operational,4,48,Medium,Medium
+SYN-0228,email_server_228,email_server,AES-256,256,key_establishment,Critical,23,Internet-facing,A critical sensitivity email_server for government.,Government,1,66,High,Critical
+SYN-0229,API_229,API,AES-256,256,digital_signature,Critical,10,Partner,A critical sensitivity API for public.,Public,6,59,Medium,Critical
+SYN-0230,cloud_storage_230,cloud_storage,RSA-2048,2048,symmetric_encryption,Medium,13,Internet-facing,A medium sensitivity cloud_storage for operational.,Operational,1,73,High,Medium
+SYN-0231,payment_system_231,payment_system,SHA-256,256,hashing,Medium,23,Partner,A medium sensitivity payment_system for healthcare.,Healthcare,6,59,Medium,Medium
+SYN-0232,vpn_gateway_232,vpn_gateway,ECDHE,0,hashing,Medium,25,Internal,A medium sensitivity vpn_gateway for healthcare.,Healthcare,1,71,High,Medium
+SYN-0233,vpn_gateway_233,vpn_gateway,ECDSA-P256,256,symmetric_encryption,High,2,Internal,A high sensitivity vpn_gateway for healthcare.,Healthcare,6,64,High,High
+SYN-0234,email_server_234,email_server,ECDSA-P256,256,symmetric_encryption,Low,13,Internet-facing,A low sensitivity email_server for public.,Public,1,64,High,Low
+SYN-0235,file_storage_235,file storage,RSA-3072,3072,key_establishment,Medium,20,Internal,A medium sensitivity file storage for operational.,Operational,0,60,High,Medium
+SYN-0236,service_236,service,ECDHE,0,key_establishment,High,24,Internal,A high sensitivity service for healthcare.,Healthcare,8,83,Critical,High
+SYN-0237,vpn_gateway_237,vpn_gateway,AES-128,128,digital_signature,High,5,Partner,A high sensitivity vpn_gateway for authentication.,Authentication,0,54,Medium,High
+SYN-0238,service_238,service,RSA-2048,2048,symmetric_encryption,Critical,18,Partner,A critical sensitivity service for government.,Government,3,90,Critical,Critical
+SYN-0239,payment_system_239,payment_system,AES-256,256,key_establishment,Medium,21,Internet-facing,A medium sensitivity payment_system for public.,Public,8,60,High,Medium
+SYN-0240,service_240,service,RSA-2048,2048,digital_signature,High,5,Internet-facing,A high sensitivity service for public.,Public,4,74,High,High
+SYN-0241,certificate_241,certificate,RSA-2048,2048,symmetric_encryption,High,14,Internal,A high sensitivity certificate for authentication.,Authentication,7,78,High,High
+SYN-0242,database_242,database,ECDSA-P256,256,symmetric_encryption,Medium,20,Internet-facing,A medium sensitivity database for authentication.,Authentication,3,80,Critical,Medium
+SYN-0243,database_243,database,RSA-2048,2048,unknown,Low,21,Internal,A low sensitivity database for financial data.,Financial data,2,64,High,Low
+SYN-0244,file_storage_244,file storage,ECDSA-P256,256,hashing,High,9,Internet-facing,A high sensitivity file storage for authentication.,Authentication,0,70,High,High
+SYN-0245,API_245,API,ML-KEM,0,unknown,Low,22,Internal,A low sensitivity API for financial data.,Financial data,6,56,Medium,Low
+SYN-0246,file_storage_246,file storage,SHA-256,256,hashing,Low,10,Internal,A low sensitivity file storage for government.,Government,2,34,Low,Low
+SYN-0247,email_server_247,email_server,AES-128,128,digital_signature,Medium,3,Internet-facing,A medium sensitivity email_server for healthcare.,Healthcare,5,61,High,Medium
+SYN-0248,database_248,database,AES-256,256,hashing,Medium,4,Internet-facing,A medium sensitivity database for public.,Public,4,43,Medium,Medium
+SYN-0249,API_249,API,RSA-2048,2048,hashing,Low,9,Internet-facing,A low sensitivity API for pii.,PII,2,62,High,Low
+SYN-0250,email_server_250,email_server,ML-KEM,0,unknown,Low,8,Internal,A low sensitivity email_server for pii.,PII,8,47,Medium,Low
+SYN-0251,database_251,database,ECDSA-P256,256,digital_signature,Critical,15,Partner,A critical sensitivity database for authentication.,Authentication,5,86,Critical,Critical
+SYN-0252,payment_system_252,payment_system,RSA-1024,1024,key_establishment,Medium,6,Partner,A medium sensitivity payment_system for public.,Public,4,72,High,Medium
+SYN-0253,service_253,service,RSA-2048,2048,unknown,Medium,17,Internet-facing,A medium sensitivity service for pii.,PII,1,78,High,Medium
+SYN-0254,cloud_storage_254,cloud_storage,ECDSA-P256,256,unknown,High,3,Internal,A high sensitivity cloud_storage for operational.,Operational,7,68,High,High
+SYN-0255,cloud_storage_255,cloud_storage,AES-256,256,hashing,Medium,1,Internal,A medium sensitivity cloud_storage for government.,Government,5,35,Low,Medium
+SYN-0256,file_storage_256,file storage,ECDSA-P256,256,symmetric_encryption,Low,16,Internet-facing,A low sensitivity file storage for ip.,IP,8,75,High,Low
+SYN-0257,payment_system_257,payment_system,ECDHE,0,unknown,High,4,Internal,A high sensitivity payment_system for financial data.,Financial data,5,69,High,High
+SYN-0258,API_258,API,RSA-2048,2048,digital_signature,Low,25,Internal,A low sensitivity API for operational.,Operational,2,64,High,Low
+SYN-0259,file_storage_259,file storage,SHA-256,256,digital_signature,Critical,21,Internal,A critical sensitivity file storage for pii.,PII,6,81,Critical,Critical
+SYN-0260,service_260,service,RSA-2048,2048,unknown,Low,12,Internal,A low sensitivity service for authentication.,Authentication,6,65,High,Low
+SYN-0261,API_261,API,RSA-2048,2048,key_establishment,Critical,9,Partner,A critical sensitivity API for authentication.,Authentication,0,74,High,Critical
+SYN-0262,cloud_storage_262,cloud_storage,RSA-2048,2048,unknown,High,13,Internet-facing,A high sensitivity cloud_storage for government.,Government,2,79,High,High
+SYN-0263,email_server_263,email_server,RSA-2048,2048,key_establishment,High,9,Internet-facing,A high sensitivity email_server for public.,Public,1,75,High,High
+SYN-0264,service_264,service,ECDHE,0,symmetric_encryption,Medium,22,Internal,A medium sensitivity service for public.,Public,3,75,High,Medium
+SYN-0265,email_server_265,email_server,RSA-2048,2048,digital_signature,Medium,17,Internal,A medium sensitivity email_server for pii.,PII,5,77,High,Medium
+SYN-0266,file_storage_266,file storage,AES-256,256,hashing,High,24,Internet-facing,A high sensitivity file storage for operational.,Operational,1,60,High,High
+SYN-0267,API_267,API,SHA-256,256,digital_signature,Low,4,Internal,A low sensitivity API for operational.,Operational,2,41,Medium,Low
+SYN-0268,file_storage_268,file storage,ECDSA-P256,256,key_establishment,High,1,Internet-facing,A high sensitivity file storage for authentication.,Authentication,5,71,High,High
+SYN-0269,database_269,database,ECDHE,0,symmetric_encryption,Low,23,Internet-facing,A low sensitivity database for authentication.,Authentication,9,77,High,Low
+SYN-0270,payment_system_270,payment_system,RSA-2048,2048,hashing,High,3,Internal,A high sensitivity payment_system for public.,Public,8,69,High,High
+SYN-0271,API_271,API,RSA-2048,2048,symmetric_encryption,Medium,20,Internal,A medium sensitivity API for government.,Government,1,71,High,Medium
+SYN-0272,cloud_storage_272,cloud_storage,AES-128,128,unknown,High,3,Internet-facing,A high sensitivity cloud_storage for public.,Public,0,52,Medium,High
+SYN-0273,vpn_gateway_273,vpn_gateway,ML-KEM,0,hashing,Critical,15,Internal,A critical sensitivity vpn_gateway for government.,Government,4,61,High,Critical
+SYN-0274,API_274,API,AES-256,256,hashing,High,3,Internet-facing,A high sensitivity API for financial data.,Financial data,0,42,Medium,High
+SYN-0275,certificate_275,certificate,ECDHE,0,key_establishment,Medium,3,Internal,A medium sensitivity certificate for public.,Public,0,53,Medium,Medium
+SYN-0276,API_276,API,AES-256,256,unknown,High,16,Internal,A high sensitivity API for operational.,Operational,7,59,Medium,High
+SYN-0277,payment_system_277,payment_system,RSA-2048,2048,symmetric_encryption,High,8,Internet-facing,A high sensitivity payment_system for financial data.,Financial data,1,75,High,High
+SYN-0278,payment_system_278,payment_system,AES-128,128,digital_signature,Medium,21,Internet-facing,A medium sensitivity payment_system for financial data.,Financial data,7,75,High,Medium
+SYN-0279,email_server_279,email_server,RSA-3072,3072,symmetric_encryption,Medium,25,Internal,A medium sensitivity email_server for government.,Government,6,58,Medium,Medium
+SYN-0280,web_application_280,web application,RSA-2048,2048,hashing,Medium,6,Partner,A medium sensitivity web application for ip.,IP,8,71,High,Medium
+SYN-0281,API_281,API,RSA-2048,2048,symmetric_encryption,Medium,2,Partner,A medium sensitivity API for government.,Government,7,62,High,Medium
+SYN-0282,cloud_storage_282,cloud_storage,ECDHE,0,symmetric_encryption,Low,21,Internet-facing,A low sensitivity cloud_storage for healthcare.,Healthcare,1,71,High,Low
+SYN-0283,API_283,API,AES-256,256,symmetric_encryption,High,6,Internal,A high sensitivity API for authentication.,Authentication,8,50,Medium,High
+SYN-0284,cloud_storage_284,cloud_storage,SHA-256,256,symmetric_encryption,Medium,22,Internet-facing,A medium sensitivity cloud_storage for government.,Government,2,59,Medium,Medium
+SYN-0285,cloud_storage_285,cloud_storage,RSA-2048,2048,hashing,High,15,Internal,A high sensitivity cloud_storage for financial data.,Financial data,5,78,High,High
+SYN-0286,API_286,API,AES-256,256,symmetric_encryption,Medium,18,Internal,A medium sensitivity API for healthcare.,Healthcare,0,43,Medium,Medium
+SYN-0287,certificate_287,certificate,ECDSA-P256,256,hashing,Critical,1,Partner,A critical sensitivity certificate for pii.,PII,3,70,High,Critical
+SYN-0288,vpn_gateway_288,vpn_gateway,ECDHE,0,unknown,High,14,Internal,A high sensitivity vpn_gateway for financial data.,Financial data,9,78,High,High
+SYN-0289,email_server_289,email_server,AES-128,128,key_establishment,High,17,Internet-facing,A high sensitivity email_server for ip.,IP,7,83,Critical,High
+SYN-0290,service_290,service,AES-256,256,unknown,Medium,6,Internet-facing,A medium sensitivity service for healthcare.,Healthcare,8,51,Medium,Medium
+SYN-0291,email_server_291,email_server,RSA-2048,2048,key_establishment,Medium,8,Internal,A medium sensitivity email_server for government.,Government,7,68,High,Medium
+SYN-0292,service_292,service,AES-256,256,unknown,Low,7,Partner,A low sensitivity service for public.,Public,3,37,Low,Low
+SYN-0293,web_application_293,web application,ECDSA-P256,256,hashing,Medium,3,Internal,A medium sensitivity web application for public.,Public,8,61,High,Medium
+SYN-0294,email_server_294,email_server,RSA-2048,2048,key_establishment,High,12,Internal,A high sensitivity email_server for pii.,PII,6,78,High,High
+SYN-0295,payment_system_295,payment_system,AES-256,256,digital_signature,High,19,Internal,A high sensitivity payment_system for operational.,Operational,6,59,Medium,High
+SYN-0296,file_storage_296,file storage,ECDSA-P256,256,unknown,Medium,21,Internal,A medium sensitivity file storage for financial data.,Financial data,6,75,High,Medium
+SYN-0297,cloud_storage_297,cloud_storage,RSA-2048,2048,digital_signature,Critical,19,Internet-facing,A critical sensitivity cloud_storage for pii.,PII,5,97,Critical,Critical
+SYN-0298,API_298,API,ECDHE,0,key_establishment,Medium,10,Partner,A medium sensitivity API for government.,Government,2,65,High,Medium
+SYN-0299,web_application_299,web application,AES-256,256,symmetric_encryption,Critical,1,Internet-facing,A critical sensitivity web application for government.,Government,6,54,Medium,Critical

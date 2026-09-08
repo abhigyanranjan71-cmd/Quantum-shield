@@ -1,0 +1,13 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Scan Results: {{ asset.name }} — QuantumShield{% endblock %}
+{% block breadcrumb %}Asset Scanner / Results{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <h1 class="page-title">Scan Results: {{ asset.name }}</h1>
+  <p class="page-subtitle">Detailed quantum vulnerability intelligence report</p>
+</div>
+
+{% include "partials/_scan_result_content.html" %}
+{% endblock %}

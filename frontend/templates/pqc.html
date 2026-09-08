@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Post-Quantum Cryptography (PQC) Readiness — QuantumShield{% endblock %}
+{% block breadcrumb %}PQC Readiness{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <h1 class="page-title">Post-Quantum Cryptography (PQC) Readiness</h1>
+  <p class="page-subtitle">Track migration compliance against NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA)</p>
+</div>
+
+<!-- Readiness Score Hero Banner -->
+<div class="card" style="border-left: 3px solid var(--silver-bright); margin-bottom: 24px;">
+  <div class="grid-2-1" style="align-items: center; margin-bottom: 0;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+        <span class="badge badge-blue">ENTERPRISE PQC READINESS</span>
+        <span style="font-size: 13px; color: var(--text-muted);">Phase 3: Prioritize & Formulate Strategy</span>
+      </div>
+      <h2 style="font-size: 24px; font-weight: 700; color: #FFFFFF; margin-bottom: 12px;">
+        Overall PQC Readiness: {{ readiness_score }}%
+      </h2>
+      <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+        42% of discovered cryptographic primitives have reached quantum-resilient benchmarks (AES-256 and SHA-256). 58% of endpoints remain dependent on classical asymmetric algorithms requiring transition to NIST standardized lattice primitives.
+      </p>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="/roadmap" class="btn btn-primary">View 6-Phase Roadmap</a>
+        <a href="/recommendations" class="btn btn-secondary">AI Migration Advisories</a>
+      </div>
+    </div>
+
+    <div style="background-color: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: 24px; text-align: center;">
+      <div style="font-size: 60px; font-weight: 800; color: var(--silver-bright); line-height: 1; letter-spacing: -1.5px;">{{ readiness_score }}%</div>
+      <div style="font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 8px;">PQC Maturity Level 2</div>
+      <div class="progress-bar-container" style="margin-top: 16px; height: 6px;">
+        <div class="progress-bar-fill bg-blue" style="width: {{ readiness_score }}%;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Migration Progress by Category -->
+<div class="card">
+  <div class="card-header-clean">
+    <div>
+      <h3 class="card-title">PQC Migration Progress by Cryptographic Domain</h3>
+      <p class="card-subtitle">Detailed tracking across NIST PQC standard algorithm targets</p>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    {% for cat in categories %}
+    <div style="padding: 16px 20px; background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-md);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <div>
+          <strong style="font-size: 14.5px; color: #FFFFFF;">{{ cat.name }}</strong>
+          <span style="font-size: 12px; color: var(--silver-muted); margin-left: 8px; font-weight: 500;">Target: {{ cat.target }}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="badge {% if cat.status == 'critical' %}badge-critical{% elif cat.status == 'high' %}badge-high{% elif cat.status == 'medium' %}badge-medium{% else %}badge-low{% endif %}">
+            {{ cat.status | upper }}
+          </span>
+          <strong style="font-size: 14px; color: #FFFFFF; font-family: var(--font-mono);">{{ cat.progress }}%</strong>
+        </div>
+      </div>
+      <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">{{ cat.description }}</div>
+      <div class="progress-bar-container" style="height: 5px;">
+        <div class="progress-bar-fill {% if cat.progress >= 70 %}bg-low{% elif cat.progress >= 30 %}bg-blue{% else %}bg-critical{% endif %}" style="width: {{ cat.progress }}%;"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

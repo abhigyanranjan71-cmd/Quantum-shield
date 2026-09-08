@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Cryptographic Security Reports — QuantumShield{% endblock %}
+{% block breadcrumb %}Security Reports{% endblock %}
+
+{% block content %}
+<div class="page-heading" style="display: flex; justify-content: space-between; align-items: flex-end;">
+  <div>
+    <h1 class="page-title">Executive & Technical Security Reports</h1>
+    <p class="page-subtitle">Board-ready summaries, NIST compliance matrices, and automated machine-readable CBOM exports</p>
+  </div>
+  <button class="btn btn-primary" onclick="alert('Generating new real-time CBOM snapshot report...');">
+    Generate New Report
+  </button>
+</div>
+
+<div class="grid-2">
+  {% for report in reports %}
+  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 0;">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+        <span class="badge badge-blue">{{ report.type }}</span>
+        <span style="font-size: 12px; color: var(--text-muted);">{{ report.generatedAt }}</span>
+      </div>
+      <h3 style="font-size: 16.5px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px;">{{ report.title }}</h3>
+      <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+        {{ report.summary }}
+      </p>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+      <span style="font-size: 12px; color: var(--text-muted);">Format: <strong style="color: #FFFFFF;">{{ report.format }}</strong></span>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-secondary btn-sm" onclick="alert('Opening report viewer...');">View Report</button>
+        <button class="btn btn-primary btn-sm" onclick="alert('Downloading report package...');">Download</button>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

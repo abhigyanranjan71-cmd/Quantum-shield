@@ -1,0 +1,134 @@
+<div class="card" style="border: 1px solid var(--border-silver); margin-top: 20px;">
+  <!-- Header & Risk Score -->
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+        <span class="badge badge-blue">✓ Scan Complete</span>
+        <span style="font-size: 12px; color: var(--text-muted);">Just now</span>
+      </div>
+      <h2 style="font-size: 20px; font-weight: 700; color: #FFFFFF;">{{ asset.name }}</h2>
+      <div style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">{{ asset.type }} • {{ asset.endpoint or asset.exposure }} • <code class="code-badge">{{ asset.algorithm }}</code></div>
+    </div>
+    <div style="text-align: right;">
+      <div style="font-size: 36px; font-weight: 800; color: {% if asset.riskLevel == 'critical' %}var(--critical){% elif asset.riskLevel == 'high' %}var(--high){% else %}var(--medium){% endif %}; line-height: 1; font-family: var(--font-mono);">
+        {{ asset.overallScore }}<span style="font-size: 14px; color: var(--text-muted); font-weight: 400;">/100</span>
+      </div>
+      <div class="badge {% if asset.riskLevel == 'critical' %}badge-critical{% elif asset.riskLevel == 'high' %}badge-high{% else %}badge-medium{% endif %}" style="margin-top: 4px;">
+        {{ asset.riskLevel | upper }} RISK
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Threat Intelligence Assessment -->
+  <div class="ai-panel" style="margin-bottom: 20px;">
+    <div class="ai-panel-header">
+      <span class="ai-badge">AI Cryptographic Threat Assessment</span>
+      <span style="font-size: 12.5px; color: var(--text-muted);">Why is this asset at risk of data leakage?</span>
+    </div>
+    <p class="ai-explanation" style="margin-bottom: 12px; font-size: 13.5px; line-height: 1.6; color: var(--text-secondary);">
+      {{ asset.aiWhyRisky }}
+    </p>
+    <ul class="key-findings-list">
+      {% for finding in asset.aiKeyFindings %}
+      <li>{{ finding }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- 4-Dimension Risk Scoring Breakdown -->
+  <div class="grid-4" style="margin-bottom: 20px;">
+    <div style="padding: 14px; background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-md);">
+      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Crypto Vulnerability</div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--critical); font-family: var(--font-mono);">{{ asset.cryptoRisk }}/40</div>
+      <div class="progress-bar-container" style="margin-top: 6px;"><div class="progress-bar-fill bg-critical" style="width: {{ (asset.cryptoRisk / 40) * 100 }}%;"></div></div>
+    </div>
+
+    <div style="padding: 14px; background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-md);">
+      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Data Sensitivity</div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--critical); font-family: var(--font-mono);">{{ asset.sensitivityRisk }}/25</div>
+      <div class="progress-bar-container" style="margin-top: 6px;"><div class="progress-bar-fill bg-critical" style="width: {{ (asset.sensitivityRisk / 25) * 100 }}%;"></div></div>
+    </div>
+
+    <div style="padding: 14px; background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-md);">
+      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Retention Lifetime</div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--critical); font-family: var(--font-mono);">{{ asset.lifetimeRisk }}/20</div>
+      <div class="progress-bar-container" style="margin-top: 6px;"><div class="progress-bar-fill bg-critical" style="width: {{ (asset.lifetimeRisk / 20) * 100 }}%;"></div></div>
+    </div>
+
+    <div style="padding: 14px; background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-md);">
+      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Exposure Surface</div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--high); font-family: var(--font-mono);">{{ asset.exposureRisk }}/15</div>
+      <div class="progress-bar-container" style="margin-top: 6px;"><div class="progress-bar-fill bg-high" style="width: {{ (asset.exposureRisk / 15) * 100 }}%;"></div></div>
+    </div>
+  </div>
+
+  <!-- Elaborate Data Leakage & HNDL Safeguards Section -->
+  <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">
+      <div style="width: 28px; height: 28px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; color: #FFFFFF;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+      </div>
+      <div>
+        <h3 style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin: 0;">AI Data Leakage & HNDL Prevention Protocol</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Comprehensive step-by-step technical countermeasures to prevent passive harvesting and retrospective data leaks</p>
+      </div>
+    </div>
+
+    <!-- Immediate Containment Steps (0-30 Days) -->
+    <div style="margin-bottom: 16px;">
+      <h4 style="font-size: 12px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 8px;">
+        🚨 Phase 1: Immediate Containment Actions (0–30 Days)
+      </h4>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        {% if asset.data_leakage_safeguards and asset.data_leakage_safeguards.immediate_actions %}
+          {% for action in asset.data_leakage_safeguards.immediate_actions %}
+          <div style="background: var(--bg-card); border-left: 3px solid var(--silver-bright); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <span style="font-weight: 600; font-size: 13.5px; color: #FFFFFF;">{{ action.action }}</span>
+              <span class="badge badge-blue">{{ action.priority }}</span>
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 6px;">
+              {{ action.technical_detail }}
+            </p>
+            <div style="font-size: 11.5px; color: var(--silver-muted); font-weight: 500; display: flex; align-items: center; gap: 6px;">
+              <span>🔒 <strong>Leakage Risk Mitigated:</strong></span>
+              <span>{{ action.leakage_risk_mitigated }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div style="background: var(--bg-card); border-left: 3px solid var(--silver-bright); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <span style="font-weight: 600; font-size: 13.5px; color: #FFFFFF;">Enable Hybrid PQC Key Encapsulation (X25519 + ML-KEM-768)</span>
+              <span class="badge badge-critical">IMMEDIATE</span>
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 6px;">
+              Configure web server / ingress proxies to advertise ML-KEM-768 in the TLS client hello. This immediately secures all future sessions from passive network wiretapping.
+            </p>
+            <div style="font-size: 11.5px; color: var(--silver-muted); font-weight: 500;">
+              🔒 <strong>Leakage Risk Mitigated:</strong> Eliminates passive decryption of transit data when CRQC becomes available.
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Recommendation Banner -->
+  <div style="padding: 16px; background-color: var(--bg-card-subtle); border: 1px solid var(--border-silver); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;">
+        AI Primary Recommendation
+      </div>
+      <div style="font-size: 13.5px; font-weight: 500; color: #FFFFFF;">
+        {{ asset.recommendation }}
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <a href="/roadmap" class="btn btn-primary btn-sm">Add to Migration Roadmap</a>
+      <a href="/assets" class="btn btn-secondary btn-sm">View in Inventory</a>
+    </div>
+  </div>
+</div>

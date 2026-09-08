@@ -1,0 +1,75 @@
+<table class="data-table">
+  <thead>
+    <tr>
+      <th style="min-width: 220px;">Asset Name</th>
+      <th>Type</th>
+      <th>Encryption Algorithm</th>
+      <th>Key Size</th>
+      <th>Sensitivity</th>
+      <th>Quantum Risk</th>
+      <th>PQC Status</th>
+      <th>Last Scan</th>
+      <th style="text-align: right;">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for asset in assets %}
+    <tr>
+      <td>
+        <div class="asset-cell">
+          <span class="asset-name">{{ asset.name }}</span>
+          <span class="asset-endpoint">{{ asset.size or '1.2 GB' }} &bull; {{ asset.exposure }}</span>
+        </div>
+      </td>
+      <td><span class="badge badge-neutral">{{ asset.type | upper }}</span></td>
+      <td><code class="code-badge">{{ asset.algorithm }}</code></td>
+      <td style="font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary);">
+        {% if asset.keySize and asset.keySize > 0 %}
+          {{ asset.keySize }}-bit
+        {% elif '1024' in asset.algorithm %}
+          1024-bit
+        {% elif '3072' in asset.algorithm %}
+          3072-bit
+        {% elif '4096' in asset.algorithm %}
+          4096-bit
+        {% elif '128' in asset.algorithm %}
+          128-bit
+        {% elif 'ECC' in asset.algorithm or 'ECDSA' in asset.algorithm or 'ECDHE' in asset.algorithm or 'AES' in asset.algorithm or 'SHA' in asset.algorithm %}
+          256-bit
+        {% else %}
+          2048-bit
+        {% endif %}
+      </td>
+      <td>
+        {% if asset.sensitivity == 'Critical' %}<span class="badge badge-critical">Critical</span>
+        {% elif asset.sensitivity == 'High' %}<span class="badge badge-high">High</span>
+        {% elif asset.sensitivity == 'Medium' %}<span class="badge badge-medium">Medium</span>
+        {% else %}<span class="badge badge-low">Low</span>{% endif %}
+      </td>
+      <td>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-weight: 700; width: 20px; color: {% if asset.riskLevel == 'critical' %}var(--critical){% elif asset.riskLevel == 'high' %}var(--high){% elif asset.riskLevel == 'medium' %}var(--medium){% else %}var(--low){% endif %};">{{ asset.overallScore }}</span>
+          <div style="width: 48px; height: 5px; background: var(--border-subtle); border-radius: 99px; overflow: hidden;">
+            <div class="progress-bar-fill {% if asset.riskLevel == 'critical' %}bg-critical{% elif asset.riskLevel == 'high' %}bg-high{% elif asset.riskLevel == 'medium' %}bg-medium{% else %}bg-low{% endif %}" style="width: {{ asset.overallScore }}%; height: 100%;"></div>
+          </div>
+        </div>
+      </td>
+      <td>
+        {% if asset.pqcStatus == 'Vulnerable' %}<span class="badge badge-critical">Vulnerable</span>
+        {% elif asset.pqcStatus == 'Weakened' %}<span class="badge badge-high">Weakened</span>
+        {% else %}<span class="badge badge-low">Resistant</span>{% endif %}
+      </td>
+      <td style="color: var(--text-muted); font-size: 12.5px;">{{ asset.lastScan or 'Synced' }}</td>
+      <td style="text-align: right;">
+        <a href="/assets/{{ asset.id }}" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 12px;">Inspect Risk</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="9" style="text-align: center; padding: 48px; color: var(--text-muted);">
+        No cryptographic assets match the specified filters.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

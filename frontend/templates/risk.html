@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+
+{% block title %}Risk Intelligence & Quantum Horizon Simulator — QuantumShield{% endblock %}
+{% block breadcrumb %}Risk Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <h1 class="page-title">Cryptographic Risk Intelligence & Quantum Horizon Simulator</h1>
+  <p class="page-subtitle">Multi-vector analysis of organizational exposure to quantum cryptanalysis, Harvest Now Decrypt Later (HNDL) timelines, and Mosca's theorem projections.</p>
+</div>
+
+<!-- 1. Quantum Horizon Time-Travel Simulator Card -->
+<div class="card" style="border: 1px solid var(--border-silver); margin-bottom: 24px;">
+  <div class="card-header-clean">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <div style="width: 32px; height: 32px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; color: #FFFFFF;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </div>
+      <div>
+        <h3 class="card-title" style="margin: 0;">Interactive Quantum Horizon Time-Travel Simulator</h3>
+        <p class="card-subtitle" style="margin: 2px 0 0 0;">Drag the timeline to simulate quantum hardware advancements and Mosca's Theorem threat milestones ($X + Y > Z$)</p>
+      </div>
+    </div>
+    <span class="badge badge-blue" id="sim-badge">Milestone: 2026 (Present Day)</span>
+  </div>
+
+  <!-- Interactive Slider Bar -->
+  <div style="padding: 16px 20px; background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-md); margin-bottom: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+      <label for="time-slider" style="font-size: 12.5px; font-weight: 600; color: var(--text-secondary);">Simulated Quantum Capability Year:</label>
+      <span id="slider-year-display" style="font-size: 20px; font-weight: 800; color: #FFFFFF; font-family: var(--font-mono);">2026</span>
+    </div>
+    <input type="range" id="time-slider" min="2026" max="2036" step="2" value="2026" style="width: 100%; cursor: pointer; accent-color: var(--silver-bright);" oninput="updateQuantumHorizon(this.value)">
+    <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">
+      <span style="color: #FFFFFF; font-weight: 600;">2026 (Today)</span>
+      <span>2028</span>
+      <span>2030 (CNSA 2.0)</span>
+      <span>2032</span>
+      <span>2034</span>
+      <span>2036 (CRQC Horizon)</span>
+    </div>
+  </div>
+
+  <!-- Dynamic Threat Metrics Grid -->
+  <div class="grid-4" style="margin-bottom: 20px;">
+    <div style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 14px;">
+      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Projected Risk Score</div>
+      <div id="sim-score" style="font-size: 26px; font-weight: 800; color: var(--critical); font-family: var(--font-mono);">71<span style="font-size: 13px; font-weight: 400; color: var(--text-muted);">/100</span></div>
+      <div id="sim-score-delta" style="font-size: 11.5px; color: var(--text-muted);">Baseline assessment</div>
+    </div>
+
+    <div style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 14px;">
+      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Breachable Assets</div>
+      <div id="sim-breached-count" style="font-size: 26px; font-weight: 800; color: var(--critical); font-family: var(--font-mono);">327</div>
+      <div id="sim-breached-pct" style="font-size: 11.5px; color: var(--critical);">26% of inventory</div>
+    </div>
+
+    <div style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 14px;">
+      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Estimated Logical Qubits</div>
+      <div id="sim-qubits" style="font-size: 26px; font-weight: 800; color: #FFFFFF; font-family: var(--font-mono);">~1,000</div>
+      <div id="sim-qubit-status" style="font-size: 11.5px; color: var(--text-muted);">Noisy Intermediate (NISQ)</div>
+    </div>
+
+    <div style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 14px;">
+      <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">HNDL Threat Status</div>
+      <div id="sim-hndl-tier" style="font-size: 20px; font-weight: 800; color: var(--critical); font-family: var(--font-mono);">ACTIVE RECORD</div>
+      <div id="sim-hndl-detail" style="font-size: 11.5px; color: var(--text-secondary);">Passive wiretapping</div>
+    </div>
+  </div>
+
+  <!-- Dynamic Milestone Description -->
+  <div id="sim-milestone-panel" style="background: var(--bg-card-subtle); border-left: 3px solid var(--silver-bright); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 18px;">
+    <div id="sim-milestone-title" style="font-size: 13.5px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">
+      2026: Active Harvest Now, Decrypt Later (HNDL) Window
+    </div>
+    <p id="sim-milestone-desc" style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+      Adversaries are actively capturing public internet traffic and encrypted backups. Data with confidentiality > 5 years is accumulating irreversible exposure liability.
+    </p>
+  </div>
+</div>
+
+<!-- 2. Primary Exposure Card -->
+<div class="card" style="border-left: 3px solid var(--critical); margin-bottom: 24px;">
+  <div class="grid-2-1" style="align-items: center; margin-bottom: 0;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+        <span class="badge badge-critical">{{ risk_level }}</span>
+        <span style="font-size: 13px; color: var(--text-muted);">Enterprise Cryptographic Posture</span>
+      </div>
+      <h2 style="font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 12px;">
+        Your organization has significant exposure to quantum-vulnerable cryptography.
+      </h2>
+      <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+        Legacy asymmetric schemes (RSA, ECC, Diffie-Hellman) will be broken under polynomial-time Shor's algorithm. With data lifespans exceeding 10–20 years, adversaries intercepting ciphertext today present an immediate risk.
+      </p>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="/hndl" class="btn btn-primary">HNDL Exposure Analysis</a>
+        <a href="/recommendations" class="btn btn-secondary">AI Recommendations</a>
+      </div>
+    </div>
+
+    <div style="background-color: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: 22px; text-align: center;">
+      <div style="font-size: 56px; font-weight: 800; color: var(--critical); line-height: 1; font-family: var(--font-mono);">{{ overall_score }}</div>
+      <div style="font-size: 12px; font-weight: 700; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 6px;">{{ risk_level }}</div>
+      <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 8px;">Weighted average across active catalog</p>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Risk Visualizations Grid -->
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header-clean">
+      <div>
+        <h3 class="card-title">Risk Severity Distribution</h3>
+        <p class="card-subtitle">Count of assets per exposure tier</p>
+      </div>
+    </div>
+    <div style="height: 240px; position: relative;">
+      <canvas id="chartRiskDonut"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header-clean">
+      <div>
+        <h3 class="card-title">Risk Trajectory & Horizon Projection</h3>
+        <p class="card-subtitle">Modelled trajectory through CRQC threshold</p>
+      </div>
+    </div>
+    <div style="height: 240px; position: relative;">
+      <canvas id="chartRiskLine"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Critical Assets Requiring Action -->
+<div class="card">
+  <div class="card-header-clean">
+    <h3 class="card-title">Highest Risk Cryptographic Assets</h3>
+    <a href="/assets" class="btn btn-secondary btn-sm">View Full Asset Catalog</a>
+  </div>
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Asset Name</th>
+          <th>Type</th>
+          <th>Algorithm</th>
+          <th>Sensitivity</th>
+          <th>Retention</th>
+          <th>Score</th>
+          <th>Risk Tier</th>
+          <th style="text-align: right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for asset in top_assets %}
+        <tr>
+          <td><strong style="color: #FFFFFF;">{{ asset.name }}</strong></td>
+          <td><span class="badge badge-neutral">{{ asset.type }}</span></td>
+          <td><code class="code-badge">{{ asset.algorithm }}</code></td>
+          <td>{{ asset.sensitivity }}</td>
+          <td>{{ asset.lifetime }}</td>
+          <td><strong style="color: var(--critical); font-family: var(--font-mono);">{{ asset.overallScore }}</strong></td>
+          <td><span class="badge badge-critical">{{ asset.riskLevel | upper }}</span></td>
+          <td style="text-align: right;"><a href="/assets/{{ asset.id }}" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 11.5px;">Inspect →</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const HORIZON_DATA = {
+  2026: {
+    score: 71,
+    scoreDelta: "Baseline assessment",
+    breachedCount: 327,
+    breachedPct: "26% of inventory",
+    qubits: "~1,000",
+    qubitStatus: "Noisy Intermediate (NISQ)",
+    hndlTier: "ACTIVE RECORD",
+    hndlDetail: "Passive telecommunications wiretapping",
+    badge: "Milestone: 2026 (Present Day)",
+    title: "2026: Active Harvest Now, Decrypt Later (HNDL) Window",
+    desc: "Adversaries are actively capturing public internet traffic and encrypted backups. Data with confidentiality > 5 years is accumulating irreversible exposure liability."
+  },
+  2028: {
+    score: 79,
+    scoreDelta: "+8 points vs baseline",
+    breachedCount: 512,
+    breachedPct: "41% of inventory",
+    qubits: "~2,500",
+    qubitStatus: "Early Error Mitigation",
+    hndlTier: "LEGACY COMPROMISE",
+    hndlDetail: "RSA-1024 & weak keys vulnerable",
+    badge: "Milestone: 2028 (Sub-Prime Ciphers)",
+    title: "2028: Classical RSA-1024 & Legacy Systems Compromised",
+    desc: "Advances in quantum algorithms and optical cryogenics enable quantum simulators to factor RSA-1024 and weak Diffie-Hellman keys within days. All un-migrated legacy partner gateways fall."
+  },
+  2030: {
+    score: 87,
+    scoreDelta: "+16 points vs baseline",
+    breachedCount: 840,
+    breachedPct: "67% of inventory",
+    qubits: "~5,000",
+    qubitStatus: "Fault-Tolerant Logical Qubits",
+    hndlTier: "NSA CNSA 2.0 DEADLINE",
+    hndlDetail: "Federal mandate enforcement",
+    badge: "Milestone: 2030 (Regulatory Deadline)",
+    title: "2030: NSA CNSA 2.0 & OMB M-23-02 Mandate Enforcement",
+    desc: "Federal and regulatory mandates prohibit classical public-key cryptography in critical infrastructure. Organizations with unmigrated RSA-2048 face regulatory disqualification and audit penalties."
+  },
+  2032: {
+    score: 93,
+    scoreDelta: "+22 points vs baseline",
+    breachedCount: 1080,
+    breachedPct: "86% of inventory",
+    qubits: "~10,000",
+    qubitStatus: "Cryptographically Relevant (CRQC)",
+    hndlTier: "SHOR DECRYPTION",
+    hndlDetail: "RSA-2048 broken in hours",
+    badge: "Milestone: 2032 (CRQC Operational)",
+    title: "2032: Shor's Algorithm Solves RSA-2048 & ECC P-256",
+    desc: "Nation-state adversaries deploy CRQC hardware. All historically recorded TLS handshakes, customer PII databases, and authentication tokens encrypted with RSA or ECC are decrypted into plaintext."
+  },
+  2034: {
+    score: 97,
+    scoreDelta: "+26 points vs baseline",
+    breachedCount: 1195,
+    breachedPct: "95% of inventory",
+    qubits: "~25,000+",
+    qubitStatus: "Industrial Quantum Clusters",
+    hndlTier: "COMMODITIZED EXPLOIT",
+    hndlDetail: "Quantum cloud decrypters",
+    badge: "Milestone: 2034 (Mass Decryption)",
+    title: "2034: Commoditized Quantum Decryption Capabilities",
+    desc: "Quantum factoring algorithms are available as cloud utilities. Any classical asymmetric cryptographic artifact in the enterprise is considered completely compromised."
+  },
+  2036: {
+    score: 99,
+    scoreDelta: "+28 points (Total Exposure)",
+    breachedCount: 1248,
+    breachedPct: "100% of inventory",
+    qubits: "~50,000+",
+    qubitStatus: "Full Quantum Epoch",
+    hndlTier: "EXTINCTION EVENT",
+    hndlDetail: "Complete classical obsolescence",
+    badge: "Milestone: 2036 (Post-Quantum Epoch)",
+    title: "2036: Complete Post-Quantum Epoch",
+    desc: "Only systems running NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), or AES-256 remain secure. All historical classical cryptography is permanently broken."
+  }
+};
+
+let lineChartInstance = null;
+
+function updateQuantumHorizon(year) {
+  const data = HORIZON_DATA[year] || HORIZON_DATA[2026];
+  document.getElementById('slider-year-display').innerText = year;
+  document.getElementById('sim-badge').innerText = data.badge;
+  document.getElementById('sim-score').innerHTML = `${data.score}<span style="font-size: 13px; font-weight: 400; color: var(--text-muted);">/100</span>`;
+  document.getElementById('sim-score-delta').innerText = data.scoreDelta;
+  document.getElementById('sim-breached-count').innerText = data.breachedCount;
+  document.getElementById('sim-breached-pct').innerText = data.breachedPct;
+  document.getElementById('sim-qubits').innerText = data.qubits;
+  document.getElementById('sim-qubit-status').innerText = data.qubitStatus;
+  document.getElementById('sim-hndl-tier').innerText = data.hndlTier;
+  document.getElementById('sim-hndl-detail').innerText = data.hndlDetail;
+  document.getElementById('sim-milestone-title').innerText = data.title;
+  document.getElementById('sim-milestone-desc').innerText = data.desc;
+
+  if (lineChartInstance) {
+    const years = [2026, 2028, 2030, 2032, 2034, 2036];
+    const targetIdx = years.indexOf(parseInt(year));
+    lineChartInstance.data.datasets[0].pointRadius = years.map((y, idx) => idx === targetIdx ? 7 : 3);
+    lineChartInstance.data.datasets[0].pointBackgroundColor = years.map((y, idx) => idx === targetIdx ? '#FFFFFF' : '#EF4444');
+    lineChartInstance.update();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const riskDist = {{ risk_dist_json | safe }};
+  new Chart(document.getElementById('chartRiskDonut'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Critical (75-100)', 'High (50-74)', 'Medium (25-49)', 'Low (0-24)'],
+      datasets: [{
+        data: [riskDist.critical || 5, riskDist.high || 4, riskDist.medium || 2, riskDist.low || 1],
+        backgroundColor: ['#EF4444', '#F97316', '#EAB308', '#10B981'],
+        borderWidth: 2,
+        borderColor: '#131318'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 }, color: '#A1A1AA' } } },
+      cutout: '70%'
+    }
+  });
+
+  const years = [2026, 2028, 2030, 2032, 2034, 2036];
+  const scores = years.map(y => HORIZON_DATA[y].score);
+
+  lineChartInstance = new Chart(document.getElementById('chartRiskLine'), {
+    type: 'line',
+    data: {
+      labels: years.map(String),
+      datasets: [{
+        label: 'Quantum Risk Score Trajectory',
+        data: scores,
+        borderColor: '#EF4444',
+        backgroundColor: 'rgba(239, 68, 68, 0.08)',
+        fill: true,
+        tension: 0.35,
+        pointRadius: [7, 3, 3, 3, 3, 3],
+        pointBackgroundColor: ['#FFFFFF', '#EF4444', '#EF4444', '#EF4444', '#EF4444', '#EF4444'],
+        pointBorderWidth: 1.5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: 50, max: 100, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+});
+</script>
+{% endblock %}

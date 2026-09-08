@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — QuantumShield Risk Intelligence</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body style="background-color: var(--bg-canvas);">
+  <div class="login-split-page">
+    <!-- Left Hero Pane -->
+    <div class="login-left-pane">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 48px;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2L4 7v9c0 6.5 5.2 12.6 12 14 6.8-1.4 12-7.5 12-14V7L16 2z" fill="#FFFFFF"/>
+            <path d="M11 16l3 3 7-7" stroke="#09090B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span style="font-size: 20px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.3px;">QuantumShield</span>
+          <span class="sidebar-badge">PQC</span>
+        </div>
+
+        <h1 style="font-size: 36px; font-weight: 700; color: #FFFFFF; line-height: 1.2; letter-spacing: -1px; margin-bottom: 16px;">
+          AI-Powered Cryptographic Risk Intelligence
+        </h1>
+        <p style="font-size: 15px; color: var(--text-secondary); line-height: 1.6; max-width: 520px; margin-bottom: 44px;">
+          Defend enterprise data assets against the <em>Harvest Now, Decrypt Later</em> threat. Continuously inventory, model quantum risks, and orchestrate PQC algorithm migration.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 18px; max-width: 480px;">
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-silver); display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0; font-size: 11px;">✓</div>
+            <div>
+              <div style="font-weight: 600; color: #FFFFFF; font-size: 13.5px;">Automated CBOM Discovery</div>
+              <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Catalog classical RSA, ECC, and symmetric cipher suites across all endpoints.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-silver); display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0; font-size: 11px;">✓</div>
+            <div>
+              <div style="font-weight: 600; color: #FFFFFF; font-size: 13.5px;">HNDL Exposure Modeling</div>
+              <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Quantify confidentiality lifetime vs. quantum threat horizon with Mosca's Theorem.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 14px; align-items: flex-start;">
+            <div style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-silver); display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0; font-size: 11px;">✓</div>
+            <div>
+              <div style="font-weight: 600; color: #FFFFFF; font-size: 13.5px;">NIST FIPS 203/204/205 Standards</div>
+              <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Orchestrate transition to ML-KEM, ML-DSA, and SLH-DSA post-quantum algorithms.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding-top: 24px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border-subtle);">
+        Enterprise Edition • NIST Post-Quantum Cryptography Compliant
+      </div>
+    </div>
+
+    <!-- Right Login Form Pane -->
+    <div class="login-right-pane">
+      <div class="login-card">
+        <div style="margin-bottom: 28px;">
+          <h2 style="font-size: 22px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">Sign in to QuantumShield</h2>
+          <p style="font-size: 13px; color: var(--text-muted);">Access organizational cryptographic risk telemetry</p>
+        </div>
+
+        {% if error %}
+        <div style="padding: 10px 14px; background: var(--critical-bg); border: 1px solid var(--critical-border); border-radius: var(--radius-sm); color: var(--critical-text); font-size: 12.5px; margin-bottom: 18px;">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/login" method="POST">
+          <div class="form-group">
+            <label class="form-label" for="email">Enterprise Email</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="admin@quantumshield.demo" value="admin@quantumshield.demo" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" value="password123" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 10px;">
+            Authenticate with SSO / Key
+          </button>
+        </form>
+
+        <div style="margin-top: 24px; padding: 14px; background-color: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-md); font-size: 12px; color: var(--text-secondary);">
+          <strong style="color: #FFFFFF; display: block; margin-bottom: 4px;">Demo Enterprise Credentials:</strong>
+          Email: <code class="code-badge">admin@quantumshield.demo</code><br>
+          Password: <code class="code-badge">password123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

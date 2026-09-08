@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Harvest Now, Decrypt Later (HNDL) Analysis — QuantumShield{% endblock %}
+{% block breadcrumb %}HNDL Exposure{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <h1 class="page-title">Harvest Now, Decrypt Later (HNDL) Analysis</h1>
+  <p class="page-subtitle">Quantifying the exposure of historical ciphertext recorded today by nation-state adversaries</p>
+</div>
+
+<!-- Conceptual HNDL Threat Flow Diagram -->
+<div class="card" style="margin-bottom: 24px;">
+  <div class="card-header-clean">
+    <div>
+      <h3 class="card-title">The HNDL Attack Sequence</h3>
+      <p class="card-subtitle">Why encrypted data captured today is fundamentally at risk tomorrow</p>
+    </div>
+  </div>
+
+  <div class="hndl-flow-diagram">
+    <div class="flow-step">
+      <div class="flow-step-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--silver-bright)" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div class="flow-step-title">1. Encrypted Data</div>
+      <div class="flow-step-desc">Protected by RSA/ECC today</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step">
+      <div class="flow-step-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--high)" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      <div class="flow-step-title">2. Adversary Intercept</div>
+      <div class="flow-step-desc">Passive bulk network taps</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step">
+      <div class="flow-step-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+      </div>
+      <div class="flow-step-title">3. Data Archival</div>
+      <div class="flow-step-desc">Encrypted vaults store ciphertext</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step">
+      <div class="flow-step-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--medium)" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+      </div>
+      <div class="flow-step-title">4. Quantum Arrival</div>
+      <div class="flow-step-desc">CRQC reaches fault tolerance</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step">
+      <div class="flow-step-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--critical)" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+        </svg>
+      </div>
+      <div class="flow-step-title">5. Decryption</div>
+      <div class="flow-step-desc">Shor's algorithm breaks keys</div>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow-step">
+      <div class="flow-step-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--critical)" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <div class="flow-step-title">6. Data Exposed</div>
+      <div class="flow-step-desc">Critical secrets compromised</div>
+    </div>
+  </div>
+</div>
+
+<!-- Three Urgency Categories -->
+<div class="grid-3" style="margin-bottom: 24px;">
+  <div class="card" style="border-top: 3px solid var(--critical); margin-bottom: 0;">
+    <div class="card-header-clean">
+      <h3 class="card-title">Immediate Risk</h3>
+      <span class="badge badge-critical">Active Liability</span>
+    </div>
+    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px;">
+      Financial ledger records and customer identity tokens with 20+ year retention requirements transmitted over Internet ingress points.
+    </p>
+    <div style="font-size: 12.5px; font-weight: 600; color: #FFFFFF;">Critical Assets: Financial Core DB, Customer Auth DB</div>
+  </div>
+
+  <div class="card" style="border-top: 3px solid var(--high); margin-bottom: 0;">
+    <div class="card-header-clean">
+      <h3 class="card-title">Near-Term Risk</h3>
+      <span class="badge badge-high">5-10 Year Window</span>
+    </div>
+    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px;">
+      Proprietary R&D algorithms, executive email archives, and employee HR documents stored in cloud repositories with RSA-3072 or AES-128.
+    </p>
+    <div style="font-size: 12.5px; font-weight: 600; color: #FFFFFF;">Affected Assets: Quantum R&D Repo, Global HR Archive</div>
+  </div>
+
+  <div class="card" style="border-top: 3px solid var(--medium); margin-bottom: 0;">
+    <div class="card-header-clean">
+      <h3 class="card-title">Long-Term Risk</h3>
+      <span class="badge badge-medium">10+ Year Window</span>
+    </div>
+    <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px;">
+      Transient internal logs, marketing static assets, and session tokens with low confidentiality lifespans (&lt;1 year).
+    </p>
+    <div style="font-size: 12.5px; font-weight: 600; color: #FFFFFF;">Affected Assets: Public Marketing CDN, Edge TLS Tokens</div>
+  </div>
+</div>
+
+<!-- HNDL Exposure Chart & Details -->
+<div class="card">
+  <div class="card-header-clean">
+    <div>
+      <h3 class="card-title">HNDL Exposure Score by Enterprise Data Category</h3>
+      <p class="card-subtitle">Mosca's Theorem modeling across data classifications</p>
+    </div>
+  </div>
+
+  <div style="height: 250px; position: relative; margin-bottom: 20px;">
+    <canvas id="chartHndlBar"></canvas>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Data Category</th>
+          <th>Exposure Score</th>
+          <th>Urgency</th>
+          <th>Volume</th>
+          <th>Threat Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cat in hndl_categories %}
+        <tr>
+          <td><strong style="color: #FFFFFF;">{{ cat.category }}</strong></td>
+          <td>
+            <strong style="color: {% if cat.score >= 75 %}var(--critical){% elif cat.score >= 50 %}var(--high){% else %}var(--medium){% endif %}; font-family: var(--font-mono);">
+              {{ cat.score }} / 100
+            </strong>
+          </td>
+          <td>
+            {% if cat.urgency == 'Immediate' %}<span class="badge badge-critical">Immediate</span>
+            {% elif cat.urgency == 'High' %}<span class="badge badge-high">High</span>
+            {% else %}<span class="badge badge-medium">Medium</span>{% endif %}
+          </td>
+          <td style="color: var(--text-secondary);">{{ cat.volume }}</td>
+          <td style="color: var(--text-muted); font-size: 12.5px;">{{ cat.threat }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const hndlData = {{ hndl_categories_json | safe }};
+  new Chart(document.getElementById('chartHndlBar'), {
+    type: 'bar',
+    data: {
+      labels: hndlData.map(d => d.name),
+      datasets: [{
+        label: 'HNDL Exposure Score',
+        data: hndlData.map(d => d.score),
+        backgroundColor: hndlData.map(d => d.score >= 75 ? '#EF4444' : (d.score >= 50 ? '#F97316' : '#A1A1AA')),
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: 0, max: 100, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+});
+</script>
+{% endblock %}

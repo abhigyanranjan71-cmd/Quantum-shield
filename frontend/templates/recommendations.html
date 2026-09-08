@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}AI Security Intelligence & Migration Recommendations — QuantumShield{% endblock %}
+{% block breadcrumb %}AI Recommendations{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+  <h1 class="page-title">AI Cryptographic Recommendations</h1>
+  <p class="page-subtitle">Actionable post-quantum migration advisories synthesized by the AI Risk Intelligence Engine</p>
+</div>
+
+<div class="card" style="border-left: 3px solid var(--silver-bright); margin-bottom: 24px;">
+  <div style="display: flex; gap: 16px; align-items: flex-start;">
+    <div style="width: 36px; height: 36px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-silver); display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+    </div>
+    <div>
+      <h3 style="font-size: 16px; font-weight: 600; color: #FFFFFF; margin-bottom: 4px;">Why AI-Driven Risk Recommendations?</h3>
+      <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
+        Cryptographic migration requires precise sequencing. Replacing public-key infrastructure without evaluating protocol MTU limits, latency overheads, and hardware acceleration support creates availability risks. Our AI engine correlates algorithm sensitivity, data longevity, and NIST FIPS 203/204/205 standards to generate risk-optimized action plans.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px;">
+  {% for rec in recommendations %}
+  <div class="card" style="margin-bottom: 0; {% if rec.riskLevel == 'critical' %}border-left: 3px solid var(--critical);{% elif rec.riskLevel == 'high' %}border-left: 3px solid var(--high);{% elif rec.riskLevel == 'medium' %}border-left: 3px solid var(--medium);{% else %}border-left: 3px solid var(--low);{% endif %}">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+          <span class="badge {% if rec.riskLevel == 'critical' %}badge-critical{% elif rec.riskLevel == 'high' %}badge-high{% elif rec.riskLevel == 'medium' %}badge-medium{% else %}badge-low{% endif %}">
+            Priority: {{ rec.priority }}
+          </span>
+          <span class="badge badge-neutral">{{ rec.category }}</span>
+        </div>
+        <h3 style="font-size: 16.5px; font-weight: 600; color: #FFFFFF;">{{ rec.recommendedDirection }}</h3>
+      </div>
+      <div>
+        <code class="code-badge">{{ rec.currentAlgorithm }}</code>
+      </div>
+    </div>
+
+    <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+      {{ rec.details }}
+    </p>
+
+    <div style="display: flex; gap: 10px; justify-content: flex-end; border-top: 1px solid var(--border-subtle); padding-top: 14px;">
+      <a href="/roadmap" class="btn btn-primary btn-sm">Assign to Migration Sprint</a>
+      <a href="/assets?algo={{ rec.currentAlgorithm }}" class="btn btn-secondary btn-sm">View Affected Assets</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

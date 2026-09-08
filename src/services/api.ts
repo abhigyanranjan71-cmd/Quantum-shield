@@ -20,7 +20,7 @@ import { mockDashboardSummary, mockRiskDistribution, mockAlgorithmUsage } from '
 import { mockRecommendations, mockMigrationCategories } from '@/data/recommendations';
 import { mockScanHistory } from '@/data/history';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
 const TOKEN_STORAGE_KEY = 'quantumshield_token';
 const USER_STORAGE_KEY = 'quantumshield_user';
 
@@ -258,16 +258,41 @@ export async function getAsset(id: string): Promise<Asset | null> {
 
 export async function analyzeAsset(input: AnalyzeAssetInput): Promise<Asset> {
   try {
-    const result = await apiRequest<Asset>('/assets/analyze', {
-      method: 'POST',
-      body: JSON.stringify(input)
-    });
-    if (result) {
-      sessionAssets.set(result.id, result);
-      return result;
+    const isDomain = (input.name.includes('.') || input.name.startsWith('http')) && !input.name.includes(' ');
+    if (isDomain) {
+      const res = await apiRequest<any>('/scans/live-tls', {
+        method: 'POST',
+        body: JSON.stringify({
+          target: input.name,
+          sensitivity: input.sensitivity ? input.sensitivity.charAt(0).toUpperCase() + input.sensitivity.slice(1) : 'High',
+          confidentialityYears: parseInt(input.lifetime) || 10,
+          exposure: input.exposure ? (input.exposure.toLowerCase().includes('internet') ? 'Internet-facing' : 'Internal') : 'Internet-facing'
+        })
+      });
+      if (res?.asset) {
+        sessionAssets.set(res.asset.id, res.asset);
+        return res.asset;
+      }
+    } else {
+      const result = await apiRequest<Asset>('/assets', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: input.name,
+          assetType: input.type,
+          algorithm: input.algorithm,
+          keySize: input.keySize,
+          sensitivity: input.sensitivity ? input.sensitivity.charAt(0).toUpperCase() + input.sensitivity.slice(1) : 'High',
+          confidentialityYears: parseInt(input.lifetime) || 10,
+          exposure: input.exposure ? (input.exposure.toLowerCase().includes('internet') ? 'Internet-facing' : 'Internal') : 'Internal'
+        })
+      });
+      if (result) {
+        sessionAssets.set(result.id, result);
+        return result;
+      }
     }
   } catch (err) {
-    console.warn('Backend unavailable, generating local simulated analysis');
+    console.warn('Backend unavailable, generating local simulated analysis:', err);
   }
 
   // Local calculation fallback if backend server is not running

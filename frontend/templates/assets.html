@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Cryptographic Asset Inventory — QuantumShield{% endblock %}
+{% block breadcrumb %}Asset Inventory{% endblock %}
+
+{% block content %}
+<div class="page-heading" style="display: flex; justify-content: space-between; align-items: flex-end;">
+  <div>
+    <h1 class="page-title">Cryptographic Asset Inventory</h1>
+    <p class="page-subtitle">Discovered keys, algorithms, cipher suites, and endpoints across the enterprise</p>
+  </div>
+  <a href="/scanner" class="btn btn-primary" style="gap: 6px;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+    Scan New Asset
+  </a>
+</div>
+
+<!-- Filter & Search Toolbar (HTMX enabled) -->
+<div class="card" style="padding: 14px 18px; margin-bottom: 20px;">
+  <form id="filter-form" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 12px; align-items: center;">
+    <div>
+      <input type="text" name="search" class="form-control" placeholder="Search by asset name, algorithm, type..."
+             value="{{ search }}"
+             hx-get="/partials/assets"
+             hx-trigger="keyup changed delay:300ms"
+             hx-target="#asset-table-container"
+             hx-include="#filter-form">
+    </div>
+
+    <div>
+      <select name="risk" class="form-control"
+              hx-get="/partials/assets"
+              hx-trigger="change"
+              hx-target="#asset-table-container"
+              hx-include="#filter-form">
+        <option value="all" {% if risk_filter == 'all' %}selected{% endif %}>All Risk Tiers</option>
+        <option value="critical" {% if risk_filter == 'critical' %}selected{% endif %}>Critical Risk (75-100)</option>
+        <option value="high" {% if risk_filter == 'high' %}selected{% endif %}>High Risk (50-74)</option>
+        <option value="medium" {% if risk_filter == 'medium' %}selected{% endif %}>Medium Risk (25-49)</option>
+        <option value="low" {% if risk_filter == 'low' %}selected{% endif %}>Low Risk (0-24)</option>
+      </select>
+    </div>
+
+    <div>
+      <select name="algo" class="form-control"
+              hx-get="/partials/assets"
+              hx-trigger="change"
+              hx-target="#asset-table-container"
+              hx-include="#filter-form">
+        <option value="all" {% if algo_filter == 'all' %}selected{% endif %}>All Algorithms</option>
+        <option value="RSA" {% if algo_filter == 'RSA' %}selected{% endif %}>RSA (1024/2048/3072)</option>
+        <option value="ECC" {% if algo_filter == 'ECC' %}selected{% endif %}>ECC / ECDSA</option>
+        <option value="AES" {% if algo_filter == 'AES' %}selected{% endif %}>AES-128 / AES-256</option>
+        <option value="SHA" {% if algo_filter == 'SHA' %}selected{% endif %}>SHA-256</option>
+      </select>
+    </div>
+
+    <div>
+      <select name="type" class="form-control"
+              hx-get="/partials/assets"
+              hx-trigger="change"
+              hx-target="#asset-table-container"
+              hx-include="#filter-form">
+        <option value="all">All Asset Types</option>
+        <option value="Database">Database</option>
+        <option value="Application">Application</option>
+        <option value="API">API Gateway</option>
+        <option value="Archive">Archive / Storage</option>
+        <option value="Service">Service</option>
+      </select>
+    </div>
+
+    <div>
+      <a href="/assets" class="btn btn-secondary" style="height: 38px; display: inline-flex; align-items: center;">Reset</a>
+    </div>
+  </form>
+</div>
+
+<!-- Table Card Container -->
+<div class="card" style="padding: 0; overflow: hidden;">
+  <div class="table-responsive" id="asset-table-container">
+    {% include "partials/_asset_table.html" %}
+  </div>
+</div>
+{% endblock %}
