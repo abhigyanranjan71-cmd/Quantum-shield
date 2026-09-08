@@ -1,7 +1,7 @@
-﻿# QuantumShield 🛡️⚛️
+# QuantumShield 🛡️⚛️
 ### Full-Stack Post-Quantum Cryptography (PQC) & Harvest Now, Decrypt Later (HNDL) Intelligence Platform
 
-[![DevJam Hackathon](https://img.shields.io/badge/DevJam-Hackathon%20Project-8A2BE2?style=for-the-badge&logo=rocket&logoColor=white)](https://github.com/abhigyanranjan71-cmd/Quantum_shield)
+[![DevJam Hackathon](https://img.shields.io/badge/DevJam-Hackathon%20Project-8A2BE2?style=for-the-badge&logo=rocket&logoColor=white)](https://github.com/abhigyanranjan71-cmd/Quantum-shield)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com)
 [![Node.js](https://img.shields.io/badge/Node.js-20.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
@@ -106,8 +106,8 @@ Ensure [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docke
 
 ```bash
 # Clone the repository
-git clone https://github.com/abhigyanranjan71-cmd/Quantum_shield.git
-cd Quantum_shield
+git clone https://github.com/abhigyanranjan71-cmd/Quantum-shield.git
+cd Quantum-shield
 
 # Copy environment variables
 cp .env.example .env
